@@ -1,0 +1,119 @@
+Khối 1: 512/9510 đoạn, 2 s
+Khối 2: 1024/9510 đoạn, 3 s
+Khối 3: 1536/9510 đoạn, 5 s
+Khối 4: 2048/9510 đoạn, 6 s
+Khối 5: 2560/9510 đoạn, 7 s
+Khối 6: 3072/9510 đoạn, 9 s
+Khối 7: 3584/9510 đoạn, 10 s
+Khối 8: 4096/9510 đoạn, 11 s
+Khối 9: 4608/9510 đoạn, 13 s
+Khối 10: 5120/9510 đoạn, 14 s
+Khối 11: 5632/9510 đoạn, 15 s
+Khối 12: 6144/9510 đoạn, 16 s
+Khối 13: 6656/9510 đoạn, 18 s
+Khối 14: 7168/9510 đoạn, 19 s
+Khối 15: 7680/9510 đoạn, 20 s
+Khối 16: 8192/9510 đoạn, 22 s
+Khối 17: 8704/9510 đoạn, 23 s
+Khối 18: 9216/9510 đoạn, 24 s
+Khối 19: 9510/9510 đoạn, 25 s
+38040 mẫu. RMSE đoạn chưa thấy 0.0458, đoạn đã thấy 0.0453
+ record  fold_test  ann_N  ann_S  beats_N  beats_S  samples_N  samples_S
+    100          4   2239     33     1788       22       7152         88
+    103          3   2082      2     1668        2       6672          8
+    106          1   1507      0     1218        0       4872          0
+    109          1   2492      0     2002        0       8008          0
+    115          2   1953      0     1566        0       6264          0
+    116          2   2302      1     1850        0       7400          0
+    123          4   1515      0     1216        0       4864          0
+    202          3   2061     55     1646       43       6584        172
+    205          3   2571      3     2080        2       8320          8
+    209          0   2621    383     2125      314       8500       1256
+    220          1   1954     94     1577       77       6308        308
+    223          2   2045     73     1650       57       6600        228
+    230          0   2255      0     1807        0       7228          0
+    231          3   1568      1     1248        1       4992          4
+    234          4   2700     50     2166       40       8664        160
+ fold    test_records val_records  train_N  val_N  test_N  train_S  val_S  test_S
+    0         209 230     100 202    18241   3434    3932      179     65     314
+    1     106 109 220     202 205    17084   3726    4797      436     45      77
+    2     115 116 223     106 202    17677   2864    5066      458     43      57
+    3 103 202 205 231     223 230    15508   3457    6642      453     57      48
+    4     100 123 234     116 223    16937   3500    5170      439     57      62
+104660 mẫu nhịp, 102428 N và 2232 S.
+khong_loc seed 0 fold 0: epoch tốt nhất 17/25, val macro-F1 0.4965, test macro-F1 0.5272, 44 s
+khong_loc seed 0 fold 1: epoch tốt nhất 6/14, val macro-F1 0.5208, test macro-F1 0.5215, 23 s
+khong_loc seed 0 fold 2: epoch tốt nhất 2/10, val macro-F1 0.4955, test macro-F1 0.4242, 17 s
+khong_loc seed 0 fold 3: epoch tốt nhất 12/20, val macro-F1 0.5098, test macro-F1 0.4344, 30 s
+khong_loc seed 0 fold 4: epoch tốt nhất 5/13, val macro-F1 0.4795, test macro-F1 0.4948, 21 s
+khong_loc seed 1 fold 0: epoch tốt nhất 2/10, val macro-F1 0.4682, test macro-F1 0.5131, 17 s
+khong_loc seed 1 fold 1: epoch tốt nhất 10/18, val macro-F1 0.5141, test macro-F1 0.5235, 29 s
+khong_loc seed 1 fold 2: epoch tốt nhất 4/12, val macro-F1 0.4938, test macro-F1 0.3975, 20 s
+khong_loc seed 1 fold 3: epoch tốt nhất 9/17, val macro-F1 0.5159, test macro-F1 0.4583, 25 s
+khong_loc seed 1 fold 4: epoch tốt nhất 4/12, val macro-F1 0.4781, test macro-F1 0.5042, 19 s
+khong_loc seed 2 fold 0: epoch tốt nhất 3/11, val macro-F1 0.4940, test macro-F1 0.4345, 19 s
+khong_loc seed 2 fold 1: epoch tốt nhất 4/12, val macro-F1 0.4937, test macro-F1 0.5001, 20 s
+khong_loc seed 2 fold 2: epoch tốt nhất 16/24, val macro-F1 0.5000, test macro-F1 0.4572, 40 s
+khong_loc seed 2 fold 3: epoch tốt nhất 3/11, val macro-F1 0.5059, test macro-F1 0.4620, 16 s
+khong_loc seed 2 fold 4: epoch tốt nhất 10/18, val macro-F1 0.4919, test macro-F1 0.4951, 29 s
+unet1d seed 0 fold 0: epoch tốt nhất 7/15, val macro-F1 0.4566, test macro-F1 0.3632, 26 s
+unet1d seed 0 fold 1: epoch tốt nhất 7/15, val macro-F1 0.4684, test macro-F1 0.4303, 24 s
+unet1d seed 0 fold 2: epoch tốt nhất 15/23, val macro-F1 0.4259, test macro-F1 0.5013, 38 s
+unet1d seed 0 fold 3: epoch tốt nhất 16/24, val macro-F1 0.5722, test macro-F1 0.4783, 36 s
+unet1d seed 0 fold 4: epoch tốt nhất 5/13, val macro-F1 0.4923, test macro-F1 0.5024, 21 s
+unet1d seed 1 fold 0: epoch tốt nhất 10/18, val macro-F1 0.4623, test macro-F1 0.3826, 31 s
+unet1d seed 1 fold 1: epoch tốt nhất 33/40, val macro-F1 0.5097, test macro-F1 0.6285, 66 s
+unet1d seed 1 fold 2: epoch tốt nhất 6/14, val macro-F1 0.3951, test macro-F1 0.4262, 23 s
+unet1d seed 1 fold 3: epoch tốt nhất 3/11, val macro-F1 0.5541, test macro-F1 0.4730, 16 s
+unet1d seed 1 fold 4: epoch tốt nhất 2/10, val macro-F1 0.4876, test macro-F1 0.5034, 16 s
+unet1d seed 2 fold 0: epoch tốt nhất 11/19, val macro-F1 0.4550, test macro-F1 0.4088, 32 s
+unet1d seed 2 fold 1: epoch tốt nhất 5/13, val macro-F1 0.4026, test macro-F1 0.3750, 21 s
+unet1d seed 2 fold 2: epoch tốt nhất 1/9, val macro-F1 0.4598, test macro-F1 0.3774, 15 s
+unet1d seed 2 fold 3: epoch tốt nhất 8/16, val macro-F1 0.5640, test macro-F1 0.4696, 24 s
+unet1d seed 2 fold 4: epoch tốt nhất 5/13, val macro-F1 0.4751, test macro-F1 0.5101, 21 s
+khong_loc_rr seed 0 fold 0: epoch tốt nhất 25/33, val macro-F1 0.5379, test macro-F1 0.8980, 58 s
+khong_loc_rr seed 0 fold 1: epoch tốt nhất 16/24, val macro-F1 0.5262, test macro-F1 0.8240, 40 s
+khong_loc_rr seed 0 fold 2: epoch tốt nhất 19/27, val macro-F1 0.5252, test macro-F1 0.7759, 48 s
+khong_loc_rr seed 0 fold 3: epoch tốt nhất 18/26, val macro-F1 0.8511, test macro-F1 0.5389, 40 s
+khong_loc_rr seed 0 fold 4: epoch tốt nhất 4/12, val macro-F1 0.8284, test macro-F1 0.7988, 20 s
+khong_loc_rr seed 1 fold 0: epoch tốt nhất 33/40, val macro-F1 0.5378, test macro-F1 0.9116, 70 s
+khong_loc_rr seed 1 fold 1: epoch tốt nhất 25/33, val macro-F1 0.5322, test macro-F1 0.8411, 55 s
+khong_loc_rr seed 1 fold 2: epoch tốt nhất 4/12, val macro-F1 0.5063, test macro-F1 0.7350, 21 s
+khong_loc_rr seed 1 fold 3: epoch tốt nhất 15/23, val macro-F1 0.8254, test macro-F1 0.5364, 35 s
+khong_loc_rr seed 1 fold 4: epoch tốt nhất 13/21, val macro-F1 0.8113, test macro-F1 0.8379, 35 s
+khong_loc_rr seed 2 fold 0: epoch tốt nhất 12/20, val macro-F1 0.5269, test macro-F1 0.7708, 35 s
+khong_loc_rr seed 2 fold 1: epoch tốt nhất 36/40, val macro-F1 0.5362, test macro-F1 0.8778, 67 s
+khong_loc_rr seed 2 fold 2: epoch tốt nhất 25/33, val macro-F1 0.5193, test macro-F1 0.7903, 56 s
+khong_loc_rr seed 2 fold 3: epoch tốt nhất 17/25, val macro-F1 0.8338, test macro-F1 0.5401, 38 s
+khong_loc_rr seed 2 fold 4: epoch tốt nhất 12/20, val macro-F1 0.8438, test macro-F1 0.8309, 33 s
+unet1d_rr seed 0 fold 0: epoch tốt nhất 14/22, val macro-F1 0.5155, test macro-F1 0.4642, 38 s
+unet1d_rr seed 0 fold 1: epoch tốt nhất 15/23, val macro-F1 0.5161, test macro-F1 0.6118, 38 s
+unet1d_rr seed 0 fold 2: epoch tốt nhất 13/21, val macro-F1 0.4897, test macro-F1 0.8286, 36 s
+unet1d_rr seed 0 fold 3: epoch tốt nhất 8/16, val macro-F1 0.8608, test macro-F1 0.5187, 24 s
+unet1d_rr seed 0 fold 4: epoch tốt nhất 11/19, val macro-F1 0.6197, test macro-F1 0.6257, 33 s
+unet1d_rr seed 1 fold 0: epoch tốt nhất 13/21, val macro-F1 0.5162, test macro-F1 0.6306, 38 s
+unet1d_rr seed 1 fold 1: epoch tốt nhất 25/33, val macro-F1 0.5405, test macro-F1 0.6920, 56 s
+unet1d_rr seed 1 fold 2: epoch tốt nhất 18/26, val macro-F1 0.5058, test macro-F1 0.5867, 47 s
+unet1d_rr seed 1 fold 3: epoch tốt nhất 4/12, val macro-F1 0.7878, test macro-F1 0.5123, 19 s
+unet1d_rr seed 1 fold 4: epoch tốt nhất 22/30, val macro-F1 0.5917, test macro-F1 0.6225, 50 s
+unet1d_rr seed 2 fold 0: epoch tốt nhất 12/20, val macro-F1 0.5194, test macro-F1 0.6009, 35 s
+unet1d_rr seed 2 fold 1: epoch tốt nhất 16/24, val macro-F1 0.5256, test macro-F1 0.6775, 40 s
+unet1d_rr seed 2 fold 2: epoch tốt nhất 34/40, val macro-F1 0.4921, test macro-F1 0.6825, 68 s
+unet1d_rr seed 2 fold 3: epoch tốt nhất 8/16, val macro-F1 0.8209, test macro-F1 0.5056, 24 s
+unet1d_rr seed 2 fold 4: epoch tốt nhất 13/21, val macro-F1 0.5708, test macro-F1 0.5893, 35 s
+chi_rr seed 0 fold 0: epoch tốt nhất 20/28, val macro-F1 0.5420, test macro-F1 0.7966, 9 s
+chi_rr seed 0 fold 1: epoch tốt nhất 9/17, val macro-F1 0.5496, test macro-F1 0.9206, 5 s
+chi_rr seed 0 fold 2: epoch tốt nhất 8/16, val macro-F1 0.5097, test macro-F1 0.9265, 5 s
+chi_rr seed 0 fold 3: epoch tốt nhất 27/35, val macro-F1 0.9011, test macro-F1 0.5448, 10 s
+chi_rr seed 0 fold 4: epoch tốt nhất 3/11, val macro-F1 0.9685, test macro-F1 0.9477, 4 s
+chi_rr seed 1 fold 0: epoch tốt nhất 35/40, val macro-F1 0.5496, test macro-F1 0.7746, 13 s
+chi_rr seed 1 fold 1: epoch tốt nhất 11/19, val macro-F1 0.5584, test macro-F1 0.9102, 6 s
+chi_rr seed 1 fold 2: epoch tốt nhất 40/40, val macro-F1 0.5226, test macro-F1 0.9447, 12 s
+chi_rr seed 1 fold 3: epoch tốt nhất 36/40, val macro-F1 0.8670, test macro-F1 0.5502, 11 s
+chi_rr seed 1 fold 4: epoch tốt nhất 8/16, val macro-F1 0.9685, test macro-F1 0.9477, 5 s
+chi_rr seed 2 fold 0: epoch tốt nhất 11/19, val macro-F1 0.5350, test macro-F1 0.8010, 6 s
+chi_rr seed 2 fold 1: epoch tốt nhất 11/19, val macro-F1 0.5443, test macro-F1 0.9394, 6 s
+chi_rr seed 2 fold 2: epoch tốt nhất 4/12, val macro-F1 0.5060, test macro-F1 0.9447, 4 s
+chi_rr seed 2 fold 3: epoch tốt nhất 27/35, val macro-F1 0.8706, test macro-F1 0.5411, 10 s
+chi_rr seed 2 fold 4: epoch tốt nhất 2/10, val macro-F1 0.9649, test macro-F1 0.9477, 3 s
+-> D:\Khoa_Luan\ecg-thesis\results\quick_ns_ds2_unet

@@ -1,0 +1,1 @@
+{'unet_ok': True, 'unet_sha256': '1b365e476ce4b154b2f61dd4ec7bc1bfa08e8b432c1087f422fee9e61698e165', 'paired_C2': True, 'paired_C4r': True, 'paired_C6': True, 'paired_L0': True, 'c6_checkpoints': True, 'task_aware': 0}

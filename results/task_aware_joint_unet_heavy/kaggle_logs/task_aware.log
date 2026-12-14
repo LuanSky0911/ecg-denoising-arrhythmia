@@ -1,0 +1,205 @@
+C6 nạp lại từ `checkpoints/task_aware_unet_heavy/ft_0a2ccb1da653` (lambda 1, seed [0, 1, 2], U-Net cơ sở sha256 khớp): dùng cho chất lượng tín hiệu, tỉ lệ biên độ QRS, hình ví dụ và kiểm tra nhất quán với counts đã lưu.
+Thiết bị cuda; chế độ joint (CNN mở băng) -> C7; U-Net thuần sha256 1b365e476ce4; C0 -> /kaggle/working/ecg-thesis/checkpoints/task_aware_joint_unet_heavy/c0_ebdc5f0fed90, fine-tune -> /kaggle/working/ecg-thesis/checkpoints/task_aware_joint_unet_heavy/ft_ba4201eb478e
+/kaggle/working/ecg-thesis/src/classification/ds1ds2_cnn.py:350: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  total += float(loss) * len(sel)
+C0 seed 0: epoch tốt nhất 12/20, val sạch macro-F1 0.5927, 24 s
+C0 seed 1: epoch tốt nhất 8/16, val sạch macro-F1 0.5826, 11 s
+C0 seed 2: epoch tốt nhất 7/15, val sạch macro-F1 0.5452, 10 s
+Fine-tune: 11412 đoạn DS1_train, 33532 nhịp N/S/V [30479, 620, 2433], trọng số CE [0.367, 18.028, 4.594]; val 10144 mẫu, 28864 nhịp [25848, 584, 2432]
+[ft_joint/lam0.1_seed0] epoch 0 (U-Net thuần + C0): val macro-F1 0.3988, RMSE 0.1465, r 0.242
+[ft_joint/lam0.1_seed0] epoch  1 loss 0.10651 (mse 0.02160, ce 0.8500) | val macro-F1 0.6015 F1 V 0.492 RMSE 0.1426 r 0.269 | 21.7 s (714 bước, 25 ms/bước, val 3.1 s) *
+[ft_joint/lam0.1_seed0] epoch  2 loss 0.07460 (mse 0.01934, ce 0.5542) | val macro-F1 0.6407 F1 V 0.541 RMSE 0.1378 r 0.273 | 20.9 s (714 bước, 23 ms/bước, val 3.1 s) *
+[ft_joint/lam0.1_seed0] epoch  3 loss 0.07061 (mse 0.01861, ce 0.5208) | val macro-F1 0.6473 F1 V 0.552 RMSE 0.1357 r 0.298 | 21.2 s (714 bước, 24 ms/bước, val 3.2 s) *
+[ft_joint/lam0.1_seed0] epoch  4 loss 0.06815 (mse 0.01774, ce 0.5047) | val macro-F1 0.6428 F1 V 0.530 RMSE 0.1361 r 0.318 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch  5 loss 0.06429 (mse 0.01693, ce 0.4737) | val macro-F1 0.6627 F1 V 0.577 RMSE 0.1337 r 0.322 | 21.0 s (714 bước, 23 ms/bước, val 3.1 s) *
+[ft_joint/lam0.1_seed0] epoch  6 loss 0.06459 (mse 0.01704, ce 0.4758) | val macro-F1 0.6870 F1 V 0.608 RMSE 0.1338 r 0.317 | 20.9 s (714 bước, 23 ms/bước, val 3.1 s) *
+[ft_joint/lam0.1_seed0] epoch  7 loss 0.06478 (mse 0.01790, ce 0.4705) | val macro-F1 0.6695 F1 V 0.579 RMSE 0.1340 r 0.319 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch  8 loss 0.06138 (mse 0.01643, ce 0.4501) | val macro-F1 0.6474 F1 V 0.550 RMSE 0.1350 r 0.338 | 21.2 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch  9 loss 0.06244 (mse 0.01683, ce 0.4568) | val macro-F1 0.6842 F1 V 0.603 RMSE 0.1369 r 0.295 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 10 loss 0.06180 (mse 0.01739, ce 0.4448) | val macro-F1 0.6681 F1 V 0.593 RMSE 0.1354 r 0.338 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 11 loss 0.06267 (mse 0.01735, ce 0.4530) | val macro-F1 0.6689 F1 V 0.583 RMSE 0.1338 r 0.332 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 12 loss 0.06152 (mse 0.01653, ce 0.4494) | val macro-F1 0.6887 F1 V 0.617 RMSE 0.1338 r 0.340 | 21.2 s (714 bước, 24 ms/bước, val 3.1 s) *
+[ft_joint/lam0.1_seed0] epoch 13 loss 0.06295 (mse 0.01794, ce 0.4513) | val macro-F1 0.6802 F1 V 0.594 RMSE 0.1336 r 0.342 | 21.3 s (714 bước, 24 ms/bước, val 3.2 s)
+[ft_joint/lam0.1_seed0] epoch 14 loss 0.06009 (mse 0.01641, ce 0.4371) | val macro-F1 0.7095 F1 V 0.652 RMSE 0.1336 r 0.331 | 21.2 s (714 bước, 24 ms/bước, val 3.1 s) *
+[ft_joint/lam0.1_seed0] epoch 15 loss 0.06178 (mse 0.01838, ce 0.4339) | val macro-F1 0.6987 F1 V 0.618 RMSE 0.1327 r 0.345 | 21.2 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 16 loss 0.05974 (mse 0.01637, ce 0.4349) | val macro-F1 0.7017 F1 V 0.616 RMSE 0.1328 r 0.347 | 21.3 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 17 loss 0.05814 (mse 0.01625, ce 0.4190) | val macro-F1 0.6723 F1 V 0.600 RMSE 0.1323 r 0.353 | 21.2 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 18 loss 0.05909 (mse 0.01762, ce 0.4148) | val macro-F1 0.6684 F1 V 0.592 RMSE 0.1343 r 0.330 | 21.2 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 19 loss 0.05826 (mse 0.01691, ce 0.4133) | val macro-F1 0.6794 F1 V 0.594 RMSE 0.1345 r 0.327 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 20 loss 0.05838 (mse 0.01680, ce 0.4157) | val macro-F1 0.6684 F1 V 0.587 RMSE 0.1311 r 0.324 | 21.2 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 21 loss 0.06007 (mse 0.01732, ce 0.4280) | val macro-F1 0.6464 F1 V 0.564 RMSE 0.1329 r 0.332 | 21.2 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 22 loss 0.05709 (mse 0.01625, ce 0.4088) | val macro-F1 0.6500 F1 V 0.587 RMSE 0.1319 r 0.349 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 23 loss 0.05723 (mse 0.01650, ce 0.4086) | val macro-F1 0.7022 F1 V 0.641 RMSE 0.1341 r 0.315 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 24 loss 0.05917 (mse 0.01713, ce 0.4203) | val macro-F1 0.6590 F1 V 0.587 RMSE 0.1342 r 0.340 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 25 loss 0.05825 (mse 0.01729, ce 0.4104) | val macro-F1 0.6728 F1 V 0.597 RMSE 0.1399 r 0.345 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 26 loss 0.05688 (mse 0.01649, ce 0.4045) | val macro-F1 0.6920 F1 V 0.620 RMSE 0.1332 r 0.348 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 27 loss 0.05720 (mse 0.01631, ce 0.4100) | val macro-F1 0.6624 F1 V 0.582 RMSE 0.1362 r 0.358 | 21.2 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 28 loss 0.05737 (mse 0.01728, ce 0.4008) | val macro-F1 0.6684 F1 V 0.600 RMSE 0.1317 r 0.359 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 29 loss 0.05876 (mse 0.01747, ce 0.4128) | val macro-F1 0.6641 F1 V 0.577 RMSE 0.1334 r 0.349 | 21.1 s (714 bước, 24 ms/bước, val 3.2 s)
+[ft_joint/lam0.1_seed0] epoch 30 loss 0.05688 (mse 0.01667, ce 0.4032) | val macro-F1 0.6793 F1 V 0.610 RMSE 0.1315 r 0.347 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 31 loss 0.05581 (mse 0.01685, ce 0.3920) | val macro-F1 0.6419 F1 V 0.551 RMSE 0.1356 r 0.346 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 32 loss 0.05647 (mse 0.01690, ce 0.3957) | val macro-F1 0.6509 F1 V 0.565 RMSE 0.1327 r 0.344 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 33 loss 0.05490 (mse 0.01544, ce 0.3943) | val macro-F1 0.6371 F1 V 0.543 RMSE 0.1320 r 0.323 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 34 loss 0.05448 (mse 0.01676, ce 0.3783) | val macro-F1 0.6199 F1 V 0.541 RMSE 0.1325 r 0.340 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 35 loss 0.05535 (mse 0.01647, ce 0.3890) | val macro-F1 0.6839 F1 V 0.614 RMSE 0.1330 r 0.342 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 36 loss 0.05655 (mse 0.01647, ce 0.4024) | val macro-F1 0.6617 F1 V 0.590 RMSE 0.1323 r 0.345 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 37 loss 0.05433 (mse 0.01671, ce 0.3776) | val macro-F1 0.6409 F1 V 0.571 RMSE 0.1326 r 0.346 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 38 loss 0.05573 (mse 0.01626, ce 0.3957) | val macro-F1 0.6587 F1 V 0.582 RMSE 0.1319 r 0.328 | 21.0 s (714 bước, 23 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 39 loss 0.05562 (mse 0.01656, ce 0.3908) | val macro-F1 0.6496 F1 V 0.580 RMSE 0.1331 r 0.359 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed0] epoch 40 loss 0.05593 (mse 0.01723, ce 0.3883) | val macro-F1 0.6405 F1 V 0.590 RMSE 0.1376 r 0.347 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 0 (U-Net thuần + C0): val macro-F1 0.3988, RMSE 0.1465, r 0.242
+[ft_joint/lam1_seed0] epoch  1 loss 0.86848 (mse 0.02319, ce 0.8461) | val macro-F1 0.6073 F1 V 0.495 RMSE 0.1468 r 0.289 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s) *
+[ft_joint/lam1_seed0] epoch  2 loss 0.58230 (mse 0.02357, ce 0.5604) | val macro-F1 0.6485 F1 V 0.552 RMSE 0.1553 r 0.282 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s) *
+[ft_joint/lam1_seed0] epoch  3 loss 0.54858 (mse 0.02461, ce 0.5246) | val macro-F1 0.6591 F1 V 0.567 RMSE 0.1599 r 0.305 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s) *
+[ft_joint/lam1_seed0] epoch  4 loss 0.52568 (mse 0.02452, ce 0.5015) | val macro-F1 0.6523 F1 V 0.542 RMSE 0.1613 r 0.340 | 21.2 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch  5 loss 0.49036 (mse 0.02486, ce 0.4657) | val macro-F1 0.6625 F1 V 0.571 RMSE 0.1648 r 0.339 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s) *
+[ft_joint/lam1_seed0] epoch  6 loss 0.49335 (mse 0.02599, ce 0.4678) | val macro-F1 0.6804 F1 V 0.582 RMSE 0.1614 r 0.351 | 21.2 s (714 bước, 24 ms/bước, val 3.1 s) *
+[ft_joint/lam1_seed0] epoch  7 loss 0.49772 (mse 0.02803, ce 0.4714) | val macro-F1 0.6576 F1 V 0.554 RMSE 0.1595 r 0.330 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch  8 loss 0.47229 (mse 0.02346, ce 0.4494) | val macro-F1 0.6596 F1 V 0.567 RMSE 0.1569 r 0.351 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch  9 loss 0.47807 (mse 0.02351, ce 0.4548) | val macro-F1 0.6628 F1 V 0.563 RMSE 0.1567 r 0.376 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 10 loss 0.45569 (mse 0.02518, ce 0.4313) | val macro-F1 0.6606 F1 V 0.587 RMSE 0.1593 r 0.368 | 21.2 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 11 loss 0.47354 (mse 0.02453, ce 0.4487) | val macro-F1 0.6588 F1 V 0.564 RMSE 0.1590 r 0.360 | 21.1 s (714 bước, 24 ms/bước, val 3.2 s)
+[ft_joint/lam1_seed0] epoch 12 loss 0.46876 (mse 0.02390, ce 0.4443) | val macro-F1 0.6891 F1 V 0.620 RMSE 0.1607 r 0.382 | 21.2 s (714 bước, 24 ms/bước, val 3.2 s) *
+[ft_joint/lam1_seed0] epoch 13 loss 0.46968 (mse 0.02886, ce 0.4422) | val macro-F1 0.6642 F1 V 0.579 RMSE 0.1698 r 0.355 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 14 loss 0.45031 (mse 0.02476, ce 0.4256) | val macro-F1 0.6966 F1 V 0.625 RMSE 0.1532 r 0.359 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s) *
+[ft_joint/lam1_seed0] epoch 15 loss 0.45198 (mse 0.02659, ce 0.4255) | val macro-F1 0.6804 F1 V 0.605 RMSE 0.1563 r 0.389 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 16 loss 0.45425 (mse 0.02430, ce 0.4310) | val macro-F1 0.6957 F1 V 0.623 RMSE 0.1649 r 0.381 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 17 loss 0.44016 (mse 0.02369, ce 0.4168) | val macro-F1 0.6636 F1 V 0.583 RMSE 0.1551 r 0.392 | 21.2 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 18 loss 0.43512 (mse 0.02655, ce 0.4085) | val macro-F1 0.6718 F1 V 0.594 RMSE 0.1556 r 0.391 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 19 loss 0.43074 (mse 0.02384, ce 0.4066) | val macro-F1 0.6586 F1 V 0.565 RMSE 0.1600 r 0.414 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 20 loss 0.42668 (mse 0.02434, ce 0.4025) | val macro-F1 0.6763 F1 V 0.593 RMSE 0.1556 r 0.398 | 21.2 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 21 loss 0.43908 (mse 0.02364, ce 0.4158) | val macro-F1 0.6604 F1 V 0.578 RMSE 0.1518 r 0.392 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 22 loss 0.42529 (mse 0.02503, ce 0.4007) | val macro-F1 0.6654 F1 V 0.601 RMSE 0.1577 r 0.413 | 20.9 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 23 loss 0.42454 (mse 0.02356, ce 0.4017) | val macro-F1 0.6843 F1 V 0.624 RMSE 0.1538 r 0.427 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 24 loss 0.43782 (mse 0.02472, ce 0.4132) | val macro-F1 0.6484 F1 V 0.571 RMSE 0.1531 r 0.424 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 25 loss 0.41851 (mse 0.02481, ce 0.3946) | val macro-F1 0.6385 F1 V 0.551 RMSE 0.1566 r 0.436 | 20.9 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 26 loss 0.41990 (mse 0.02435, ce 0.3961) | val macro-F1 0.6702 F1 V 0.594 RMSE 0.1548 r 0.408 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 27 loss 0.42393 (mse 0.02356, ce 0.4017) | val macro-F1 0.6498 F1 V 0.568 RMSE 0.1642 r 0.430 | 20.9 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 28 loss 0.41733 (mse 0.02549, ce 0.3917) | val macro-F1 0.6538 F1 V 0.586 RMSE 0.1587 r 0.424 | 20.9 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 29 loss 0.43469 (mse 0.02724, ce 0.4071) | val macro-F1 0.6666 F1 V 0.588 RMSE 0.1524 r 0.406 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 30 loss 0.41534 (mse 0.02451, ce 0.3915) | val macro-F1 0.6472 F1 V 0.573 RMSE 0.1570 r 0.426 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 31 loss 0.41150 (mse 0.02482, ce 0.3888) | val macro-F1 0.6309 F1 V 0.536 RMSE 0.1540 r 0.413 | 20.9 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 32 loss 0.41307 (mse 0.02397, ce 0.3889) | val macro-F1 0.6409 F1 V 0.566 RMSE 0.1597 r 0.425 | 20.9 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 33 loss 0.40455 (mse 0.02405, ce 0.3809) | val macro-F1 0.6323 F1 V 0.549 RMSE 0.1586 r 0.416 | 20.8 s (714 bước, 23 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 34 loss 0.39722 (mse 0.02519, ce 0.3727) | val macro-F1 0.6246 F1 V 0.553 RMSE 0.1604 r 0.425 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 35 loss 0.39906 (mse 0.02468, ce 0.3750) | val macro-F1 0.6640 F1 V 0.586 RMSE 0.1553 r 0.412 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 36 loss 0.41980 (mse 0.02492, ce 0.3967) | val macro-F1 0.6480 F1 V 0.584 RMSE 0.1587 r 0.438 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 37 loss 0.39679 (mse 0.02357, ce 0.3743) | val macro-F1 0.6363 F1 V 0.558 RMSE 0.1523 r 0.423 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 38 loss 0.40422 (mse 0.02358, ce 0.3817) | val macro-F1 0.6381 F1 V 0.557 RMSE 0.1537 r 0.415 | 20.8 s (714 bước, 23 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 39 loss 0.40063 (mse 0.02450, ce 0.3768) | val macro-F1 0.6416 F1 V 0.557 RMSE 0.1565 r 0.447 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam1_seed0] epoch 40 loss 0.40081 (mse 0.02502, ce 0.3767) | val macro-F1 0.6009 F1 V 0.531 RMSE 0.1597 r 0.422 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+Chọn lambda = 0.1 theo DS1_val (seed 0): {'0.1': 0.7095126456098946, '1': 0.6966298293745031}
+[ft_joint/lam0.1_seed1] epoch 0 (U-Net thuần + C0): val macro-F1 0.4108, RMSE 0.1465, r 0.242
+[ft_joint/lam0.1_seed1] epoch  1 loss 0.09790 (mse 0.02038, ce 0.7753) | val macro-F1 0.5866 F1 V 0.446 RMSE 0.1403 r 0.294 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s) *
+[ft_joint/lam0.1_seed1] epoch  2 loss 0.07519 (mse 0.01913, ce 0.5617) | val macro-F1 0.6364 F1 V 0.518 RMSE 0.1350 r 0.302 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s) *
+[ft_joint/lam0.1_seed1] epoch  3 loss 0.07004 (mse 0.01750, ce 0.5239) | val macro-F1 0.6695 F1 V 0.555 RMSE 0.1344 r 0.318 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s) *
+[ft_joint/lam0.1_seed1] epoch  4 loss 0.06791 (mse 0.01654, ce 0.5145) | val macro-F1 0.6664 F1 V 0.564 RMSE 0.1343 r 0.320 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch  5 loss 0.06473 (mse 0.01699, ce 0.4778) | val macro-F1 0.6214 F1 V 0.512 RMSE 0.1345 r 0.325 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch  6 loss 0.06479 (mse 0.01603, ce 0.4871) | val macro-F1 0.6643 F1 V 0.571 RMSE 0.1336 r 0.300 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch  7 loss 0.06694 (mse 0.01865, ce 0.4823) | val macro-F1 0.6791 F1 V 0.591 RMSE 0.1340 r 0.338 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s) *
+[ft_joint/lam0.1_seed1] epoch  8 loss 0.06298 (mse 0.01692, ce 0.4610) | val macro-F1 0.6790 F1 V 0.600 RMSE 0.1336 r 0.316 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch  9 loss 0.06359 (mse 0.01776, ce 0.4587) | val macro-F1 0.6787 F1 V 0.583 RMSE 0.1336 r 0.334 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 10 loss 0.06146 (mse 0.01662, ce 0.4495) | val macro-F1 0.6811 F1 V 0.592 RMSE 0.1337 r 0.321 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s) *
+[ft_joint/lam0.1_seed1] epoch 11 loss 0.06165 (mse 0.01682, ce 0.4481) | val macro-F1 0.6697 F1 V 0.576 RMSE 0.1347 r 0.339 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 12 loss 0.06085 (mse 0.01704, ce 0.4388) | val macro-F1 0.7091 F1 V 0.635 RMSE 0.1338 r 0.309 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s) *
+[ft_joint/lam0.1_seed1] epoch 13 loss 0.06008 (mse 0.01679, ce 0.4327) | val macro-F1 0.7014 F1 V 0.623 RMSE 0.1328 r 0.329 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 14 loss 0.06139 (mse 0.01923, ce 0.4229) | val macro-F1 0.6859 F1 V 0.608 RMSE 0.1348 r 0.329 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 15 loss 0.05839 (mse 0.01614, ce 0.4225) | val macro-F1 0.6655 F1 V 0.579 RMSE 0.1344 r 0.357 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 16 loss 0.05843 (mse 0.01675, ce 0.4177) | val macro-F1 0.6432 F1 V 0.531 RMSE 0.1347 r 0.346 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 17 loss 0.05962 (mse 0.01716, ce 0.4252) | val macro-F1 0.6834 F1 V 0.607 RMSE 0.1330 r 0.343 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 18 loss 0.05877 (mse 0.01616, ce 0.4260) | val macro-F1 0.6925 F1 V 0.623 RMSE 0.1328 r 0.349 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 19 loss 0.06008 (mse 0.01751, ce 0.4267) | val macro-F1 0.6611 F1 V 0.580 RMSE 0.1332 r 0.339 | 20.9 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 20 loss 0.05685 (mse 0.01624, ce 0.4058) | val macro-F1 0.7064 F1 V 0.643 RMSE 0.1329 r 0.332 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 21 loss 0.05863 (mse 0.01744, ce 0.4116) | val macro-F1 0.6659 F1 V 0.597 RMSE 0.1327 r 0.339 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 22 loss 0.05910 (mse 0.01660, ce 0.4247) | val macro-F1 0.6967 F1 V 0.617 RMSE 0.1322 r 0.327 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 23 loss 0.05721 (mse 0.01708, ce 0.4018) | val macro-F1 0.6456 F1 V 0.552 RMSE 0.1351 r 0.337 | 20.9 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 24 loss 0.05628 (mse 0.01640, ce 0.4008) | val macro-F1 0.6811 F1 V 0.601 RMSE 0.1328 r 0.351 | 21.3 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 25 loss 0.05888 (mse 0.01661, ce 0.4233) | val macro-F1 0.6833 F1 V 0.609 RMSE 0.1329 r 0.334 | 20.9 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 26 loss 0.05787 (mse 0.01620, ce 0.4164) | val macro-F1 0.6992 F1 V 0.636 RMSE 0.1357 r 0.338 | 20.7 s (714 bước, 23 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 27 loss 0.05802 (mse 0.01691, ce 0.4116) | val macro-F1 0.6943 F1 V 0.634 RMSE 0.1334 r 0.340 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 28 loss 0.05692 (mse 0.01636, ce 0.4065) | val macro-F1 0.6737 F1 V 0.587 RMSE 0.1325 r 0.351 | 20.9 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 29 loss 0.05572 (mse 0.01613, ce 0.3968) | val macro-F1 0.6855 F1 V 0.620 RMSE 0.1329 r 0.357 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 30 loss 0.05500 (mse 0.01649, ce 0.3865) | val macro-F1 0.6726 F1 V 0.603 RMSE 0.1330 r 0.354 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 31 loss 0.05805 (mse 0.01695, ce 0.4101) | val macro-F1 0.6929 F1 V 0.608 RMSE 0.1337 r 0.344 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 32 loss 0.05666 (mse 0.01609, ce 0.4064) | val macro-F1 0.6823 F1 V 0.611 RMSE 0.1338 r 0.349 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 33 loss 0.05419 (mse 0.01633, ce 0.3789) | val macro-F1 0.6631 F1 V 0.590 RMSE 0.1328 r 0.353 | 21.1 s (714 bước, 24 ms/bước, val 3.2 s)
+[ft_joint/lam0.1_seed1] epoch 34 loss 0.05640 (mse 0.01667, ce 0.3965) | val macro-F1 0.6796 F1 V 0.607 RMSE 0.1324 r 0.348 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 35 loss 0.05688 (mse 0.01690, ce 0.4005) | val macro-F1 0.6545 F1 V 0.576 RMSE 0.1332 r 0.348 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 36 loss 0.05503 (mse 0.01597, ce 0.3907) | val macro-F1 0.6842 F1 V 0.606 RMSE 0.1333 r 0.301 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 37 loss 0.05539 (mse 0.01645, ce 0.3893) | val macro-F1 0.6653 F1 V 0.571 RMSE 0.1328 r 0.326 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 38 loss 0.05692 (mse 0.01645, ce 0.4053) | val macro-F1 0.6830 F1 V 0.609 RMSE 0.1333 r 0.302 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 39 loss 0.05588 (mse 0.01618, ce 0.3982) | val macro-F1 0.6659 F1 V 0.586 RMSE 0.1308 r 0.335 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed1] epoch 40 loss 0.05484 (mse 0.01617, ce 0.3882) | val macro-F1 0.6835 F1 V 0.623 RMSE 0.1323 r 0.339 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 0 (U-Net thuần + C0): val macro-F1 0.3374, RMSE 0.1465, r 0.242
+[ft_joint/lam0.1_seed2] epoch  1 loss 0.09107 (mse 0.01943, ce 0.7168) | val macro-F1 0.6075 F1 V 0.507 RMSE 0.1385 r 0.292 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s) *
+[ft_joint/lam0.1_seed2] epoch  2 loss 0.07386 (mse 0.01825, ce 0.5552) | val macro-F1 0.6156 F1 V 0.517 RMSE 0.1354 r 0.305 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s) *
+[ft_joint/lam0.1_seed2] epoch  3 loss 0.06937 (mse 0.01737, ce 0.5203) | val macro-F1 0.6550 F1 V 0.547 RMSE 0.1336 r 0.308 | 20.9 s (714 bước, 24 ms/bước, val 3.1 s) *
+[ft_joint/lam0.1_seed2] epoch  4 loss 0.06723 (mse 0.01656, ce 0.5066) | val macro-F1 0.6694 F1 V 0.570 RMSE 0.1336 r 0.315 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s) *
+[ft_joint/lam0.1_seed2] epoch  5 loss 0.06595 (mse 0.01640, ce 0.4958) | val macro-F1 0.7051 F1 V 0.622 RMSE 0.1359 r 0.293 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s) *
+[ft_joint/lam0.1_seed2] epoch  6 loss 0.06519 (mse 0.01743, ce 0.4785) | val macro-F1 0.7016 F1 V 0.615 RMSE 0.1315 r 0.321 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch  7 loss 0.06383 (mse 0.01730, ce 0.4653) | val macro-F1 0.6734 F1 V 0.604 RMSE 0.1354 r 0.297 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch  8 loss 0.06369 (mse 0.01726, ce 0.4635) | val macro-F1 0.6767 F1 V 0.600 RMSE 0.1321 r 0.328 | 21.2 s (714 bước, 24 ms/bước, val 3.2 s)
+[ft_joint/lam0.1_seed2] epoch  9 loss 0.06290 (mse 0.01684, ce 0.4618) | val macro-F1 0.7018 F1 V 0.615 RMSE 0.1337 r 0.308 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 10 loss 0.06374 (mse 0.01799, ce 0.4571) | val macro-F1 0.7040 F1 V 0.637 RMSE 0.1317 r 0.316 | 21.2 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 11 loss 0.06146 (mse 0.01670, ce 0.4488) | val macro-F1 0.6971 F1 V 0.616 RMSE 0.1323 r 0.324 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 12 loss 0.06109 (mse 0.01693, ce 0.4425) | val macro-F1 0.7097 F1 V 0.641 RMSE 0.1329 r 0.314 | 21.2 s (714 bước, 24 ms/bước, val 3.1 s) *
+[ft_joint/lam0.1_seed2] epoch 13 loss 0.05998 (mse 0.01625, ce 0.4372) | val macro-F1 0.6867 F1 V 0.595 RMSE 0.1337 r 0.326 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 14 loss 0.06086 (mse 0.01612, ce 0.4475) | val macro-F1 0.7132 F1 V 0.637 RMSE 0.1323 r 0.325 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s) *
+[ft_joint/lam0.1_seed2] epoch 15 loss 0.06065 (mse 0.01684, ce 0.4374) | val macro-F1 0.7065 F1 V 0.634 RMSE 0.1317 r 0.330 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 16 loss 0.05894 (mse 0.01676, ce 0.4231) | val macro-F1 0.6702 F1 V 0.591 RMSE 0.1327 r 0.332 | 21.2 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 17 loss 0.05917 (mse 0.01597, ce 0.4326) | val macro-F1 0.7031 F1 V 0.630 RMSE 0.1329 r 0.324 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 18 loss 0.05826 (mse 0.01650, ce 0.4183) | val macro-F1 0.7035 F1 V 0.642 RMSE 0.1319 r 0.336 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 19 loss 0.05751 (mse 0.01605, ce 0.4155) | val macro-F1 0.6677 F1 V 0.587 RMSE 0.1343 r 0.335 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 20 loss 0.05902 (mse 0.01657, ce 0.4240) | val macro-F1 0.6575 F1 V 0.575 RMSE 0.1329 r 0.336 | 21.2 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 21 loss 0.05831 (mse 0.01657, ce 0.4175) | val macro-F1 0.6477 F1 V 0.579 RMSE 0.1328 r 0.336 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 22 loss 0.05750 (mse 0.01636, ce 0.4112) | val macro-F1 0.6574 F1 V 0.580 RMSE 0.1310 r 0.330 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 23 loss 0.05666 (mse 0.01656, ce 0.4022) | val macro-F1 0.6756 F1 V 0.606 RMSE 0.1315 r 0.330 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 24 loss 0.05666 (mse 0.01590, ce 0.4090) | val macro-F1 0.6596 F1 V 0.585 RMSE 0.1320 r 0.325 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 25 loss 0.05692 (mse 0.01653, ce 0.4037) | val macro-F1 0.6777 F1 V 0.607 RMSE 0.1325 r 0.335 | 21.2 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 26 loss 0.05685 (mse 0.01589, ce 0.4109) | val macro-F1 0.6680 F1 V 0.585 RMSE 0.1317 r 0.338 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 27 loss 0.05721 (mse 0.01636, ce 0.4099) | val macro-F1 0.6602 F1 V 0.600 RMSE 0.1321 r 0.354 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 28 loss 0.05847 (mse 0.01719, ce 0.4126) | val macro-F1 0.6596 F1 V 0.583 RMSE 0.1316 r 0.310 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 29 loss 0.05679 (mse 0.01630, ce 0.4046) | val macro-F1 0.6990 F1 V 0.621 RMSE 0.1322 r 0.324 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 30 loss 0.05784 (mse 0.01605, ce 0.4197) | val macro-F1 0.6477 F1 V 0.566 RMSE 0.1327 r 0.342 | 21.2 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 31 loss 0.05535 (mse 0.01567, ce 0.3963) | val macro-F1 0.6483 F1 V 0.564 RMSE 0.1312 r 0.345 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 32 loss 0.05442 (mse 0.01544, ce 0.3898) | val macro-F1 0.6663 F1 V 0.589 RMSE 0.1320 r 0.320 | 21.2 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 33 loss 0.05662 (mse 0.01638, ce 0.4040) | val macro-F1 0.6673 F1 V 0.593 RMSE 0.1326 r 0.318 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 34 loss 0.05497 (mse 0.01630, ce 0.3875) | val macro-F1 0.6638 F1 V 0.589 RMSE 0.1323 r 0.344 | 21.3 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 35 loss 0.05530 (mse 0.01616, ce 0.3903) | val macro-F1 0.6334 F1 V 0.549 RMSE 0.1338 r 0.310 | 21.3 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 36 loss 0.05495 (mse 0.01627, ce 0.3877) | val macro-F1 0.6417 F1 V 0.564 RMSE 0.1324 r 0.350 | 21.3 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 37 loss 0.05505 (mse 0.01657, ce 0.3853) | val macro-F1 0.6806 F1 V 0.618 RMSE 0.1317 r 0.350 | 21.0 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 38 loss 0.05572 (mse 0.01663, ce 0.3916) | val macro-F1 0.6398 F1 V 0.561 RMSE 0.1307 r 0.352 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 39 loss 0.05499 (mse 0.01571, ce 0.3933) | val macro-F1 0.6894 F1 V 0.631 RMSE 0.1311 r 0.332 | 21.2 s (714 bước, 24 ms/bước, val 3.1 s)
+[ft_joint/lam0.1_seed2] epoch 40 loss 0.05623 (mse 0.01712, ce 0.3914) | val macro-F1 0.6604 F1 V 0.590 RMSE 0.1331 r 0.342 | 21.1 s (714 bước, 24 ms/bước, val 3.1 s)
+Test 1/20 (bw, -20 dB): 27 s
+Test 2/20 (bw, -17 dB): 54 s
+Test 3/20 (bw, -15 dB): 82 s
+Test 4/20 (bw, -13 dB): 108 s
+Test 5/20 (bw, -10 dB): 136 s
+Test 6/20 (ma, -20 dB): 162 s
+Test 7/20 (ma, -17 dB): 190 s
+Test 8/20 (ma, -15 dB): 216 s
+Test 9/20 (ma, -13 dB): 244 s
+Test 10/20 (ma, -10 dB): 270 s
+Test 11/20 (em, -20 dB): 298 s
+Test 12/20 (em, -17 dB): 324 s
+Test 13/20 (em, -15 dB): 351 s
+Test 14/20 (em, -13 dB): 378 s
+Test 15/20 (em, -10 dB): 405 s
+Test 16/20 (mix, -20 dB): 433 s
+Test 17/20 (mix, -17 dB): 462 s
+Test 18/20 (mix, -15 dB): 489 s
+Test 19/20 (mix, -13 dB): 518 s
+Test 20/20 (mix, -10 dB): 546 s
+C2 nạp từ `results/ds1ds2_cnn_unet_heavy/counts.npz` (`NSV__waveform_rr`, 3 seed): cùng 22 bản ghi, cùng lưới 4 x 5, cùng số nhịp thật theo từng (nhiễu, SNR, bản ghi, lớp). Nhiễu test sinh từ cùng `Dataset4Data.test_chunks()` (cùng denoise_config, eval_seed) nên cùng tín hiệu nhiễu theo cách dựng.
+C4r nạp từ `results/ds1ds2_cnn_unet_heavy_filtered/counts.npz` (`NSV__waveform_rr`, 3 seed): cùng 22 bản ghi, cùng lưới 4 x 5, cùng số nhịp thật theo từng (nhiễu, SNR, bản ghi, lớp). Nhiễu test sinh từ cùng `Dataset4Data.test_chunks()` (cùng denoise_config, eval_seed) nên cùng tín hiệu nhiễu theo cách dựng.
+C6 nạp từ `results/task_aware_unet_heavy/counts.npz` (`NSV__C6`, 3 seed): cùng 22 bản ghi, cùng lưới 4 x 5, cùng số nhịp thật theo từng (nhiễu, SNR, bản ghi, lớp). Nhiễu test sinh từ cùng `Dataset4Data.test_chunks()` (cùng denoise_config, eval_seed) nên cùng tín hiệu nhiễu theo cách dựng.
+L0 nạp từ `results/task_aware_unet_heavy/counts.npz` (`NSV__L0`, 3 seed): cùng 22 bản ghi, cùng lưới 4 x 5, cùng số nhịp thật theo từng (nhiễu, SNR, bản ghi, lớp). Nhiễu test sinh từ cùng `Dataset4Data.test_chunks()` (cùng denoise_config, eval_seed) nên cùng tín hiệu nhiễu theo cách dựng.
+Nhất quán: {"C6 (tính lại / đã lưu)": {"identical": true, "beats_changed": 0, "beats_total": 2376780, "frac_changed": 0.0}, "C0": {"identical": true, "beats_changed": 0, "beats_total": 2376780, "frac_changed": 0.0}, "C1": {"identical": true, "beats_changed": 0, "beats_total": 2376780, "frac_changed": 0.0}, "C4": {"identical": true, "beats_changed": 0, "beats_total": 2376780, "frac_changed": 0.0}}
+- **Tối thiểu, CI(F1 V C7 - C6) > 0:** +0.271 [+0.203, +0.356] -> **ĐẠT**
+- **Tốt, C7 ≈ hoặc > C2 (F1 V):** C7 - C2 = -0.014 [-0.051, +0.009]: C7 tương đương (CI chứa 0) so với C2 -> **ĐẠT**
+- **Tốt, C7 ≈ hoặc > C2 (macro-F1):** C7 - C2 = +0.002 [-0.016, +0.017]: C7 tương đương (CI chứa 0) so với C2 -> **ĐẠT**
+- **Ràng buộc, Pearson r C7 không giảm quá 0.05 so với C4:** C4 0.277, C7 0.354 (giảm -0.077) -> **ĐẠT**
+{"dựng dữ liệu": 4.1, "C0": 51.6, "fine-tune (lần chạy này)": 3398.5, "đánh giá DS2": 546.6, "metric, bootstrap, hình": 7.6}
+-> /kaggle/working/ecg-thesis/results/task_aware_joint_unet_heavy

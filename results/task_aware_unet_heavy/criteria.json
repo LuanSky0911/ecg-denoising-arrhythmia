@@ -1,0 +1,10 @@
+{
+  "min_f1v_c6_gt_c4": true,
+  "c6_vs_c2_f1": "nhỏ hơn có ý nghĩa",
+  "c6_vs_c2_macro_f1": "nhỏ hơn có ý nghĩa",
+  "pearson_c4": 0.27671300729837156,
+  "pearson_c6": 0.4957327767274072,
+  "pearson_ok": true,
+  "chosen_lambda": 1.0,
+  "warnings": []
+}

@@ -1,0 +1,75 @@
+# Đánh giá phát hiện R-peak (neurokit2) sau khử nhiễu trên DS2, nhiễu cực nặng [-20, -10] dB.
+#
+# Câu hỏi: tín hiệu lọc bởi C7 (fine-tune chung U-Net + CNN) có dùng được cho tác vụ khác (phát hiện R-peak) tốt hơn
+# tín hiệu nhiễu (C1), bộ lọc cổ điển và U-Net thuần (C4) không. C2 không cho ra tín hiệu nên không có ở đây.
+#
+# Chạy: python -m src.denoising.rpeak_eval --config configs/rpeak_eval_heavy.yaml [--debug] [--benchmark N]
+# Dữ liệu và nhiễu test lấy y hệt các thí nghiệm trước: Dataset4Data.test_chunks() của denoise_config.
+
+experiment: rpeak_eval_heavy
+denoise_config: configs/denoise_unet_dataset4_heavy.yaml   # dữ liệu, nhiễu test, tham số bandpass + wavelet
+
+detector:
+  clean_method: neurokit              # nk.ecg_clean (highpass 0.5 Hz bậc 5 + lọc điện lưới 50 Hz)
+  peaks_method: neurokit              # nk.ecg_peaks, mặc định
+  unit: segment                       # chạy riêng từng đoạn 1024 mẫu (lý do: nhiễu test cộng theo đoạn, ghép đoạn tạo bước nhảy giả)
+  pad_ms: 500                         # đệm mỗi bên trước khi phát hiện: 'neurokit' luôn bỏ đỉnh trong 0.3 s đầu tín hiệu
+  pad_mode: reflect                   # np.pad mode; 'edge' cho nhiều đỉnh giả sát biên hơn (đo trên DS2 sạch)
+
+scoring:
+  tolerance_ms: 50                    # dung sai ghép cặp đỉnh phát hiện - annotation nhịp
+  edge_margin_start_ms: 300           # vùng chấm [300 ms, 2844 - 150 ms): đầu đoạn sóng T của nhịp bị cắt hay thành đỉnh giả,
+  edge_margin_end_ms: 150             # cuối đoạn QRS bị cắt dở; mật độ FP trên DS2 sạch đều trong vùng này
+  classes: [N, S, V, F, Q]            # Se theo lớp AAMI (annotation không phải nhịp đã bị loại)
+  # Kiểm tra trước khi chạy các điều kiện nhiễu. Ngưỡng 0.99 ban đầu không đạt được với 'neurokit' mặc định ngay cả khi
+  # phát hiện trên TOÀN bản ghi sạch DS2 (F1 0.969; 113, 222, 231, 200 thấp do bộ phát hiện), nên kiểm tra hai điều:
+  min_clean_f1: 0.95                  # F1 sạch theo đoạn đủ cao
+  max_segment_record_gap: 0.01        # và gần F1 phát hiện trên toàn bản ghi (cắt đoạn + chấm không gây sai lệch)
+
+unet:                                 # U-Net thuần (C4), cùng khóa với configs/task_aware_unet_heavy.yaml
+  checkpoint: checkpoints/dataset4_unet_heavy/unet1d_noisy_ref_seed0.pt
+  model: unet1d
+  sha256_prefix: 1b365e476ce4
+  batch_size: 256                     # BN eval: đầu ra không phụ thuộc batch
+
+finetuned:                            # chỉ nạp U-Net (unet_only), kiểm tra U-Net cơ sở, mode, lambda, seed
+  C6:
+    checkpoints_dir: checkpoints/task_aware_unet_heavy/ft_0a2ccb1da653
+    mode: frozen
+    lambda: 1.0
+    seeds: [0, 1, 2]
+  C7:
+    checkpoints_dir: checkpoints/task_aware_joint_unet_heavy/ft_ba4201eb478e
+    mode: joint
+    lambda: 0.1
+    seeds: [0, 1, 2]
+
+conditions: [clean, C1, BPW, C4, C6, C7]   # clean = trần tham chiếu, C1 = nhiễu, BPW = bandpass + wavelet
+
+eval:
+  snrs: null                          # null = toàn bộ lưới snr_eval của denoise_config
+  noises: null                        # null = toàn bộ noise_types
+  pairs:                              # [A, B] -> hiệu B - A, bootstrap ghép cặp theo bản ghi DS2
+    - [C4, C7]
+    - [C1, C7]
+    - [BPW, C7]
+    - [C6, C7]
+    - [C1, C4]
+  bootstrap_samples: 2000
+  bootstrap_seed: 2026
+  sensitivity_exclude_records: [232]
+  device: auto
+  workers: 3                          # tiến trình song song cho neurokit2
+  task_chunk: 512                     # số đoạn mỗi tác vụ gửi cho tiến trình con
+  seed: 0
+
+paths:
+  results_dir: results/rpeak_eval_heavy
+
+debug:
+  max_segments: 40                    # đoạn test (chọn ngẫu nhiên) cho chạy thử
+  snrs: [-20, -10]
+  device: cpu
+  workers: 2
+  bootstrap_samples: 50
+  suffix: _debug

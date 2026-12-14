@@ -1,0 +1,115 @@
+# C6 chính thức (RQ3): fine-tune task-aware MP-ECGNet Dataset IV (SNR [-10, 10]), CNN N/S/V đóng băng, đầu vào sóng + RR.
+#
+# Luồng (python -m src.pipeline.task_aware --config configs/task_aware_mpecgnet_ds4.yaml [--debug] [--time-limit-hours H]):
+#   1. C0: CNN sóng + RR (đúng kiến trúc/huấn luyện của C2 trong classify_config) học trên nhịp SẠCH DS1_train,
+#      chọn epoch theo macro-F1 trên DS1_val sạch, seed c0.seeds.
+#   2. Fine-tune MP-ECGNet (khởi tạo từ checkpoint thuần C4): đoạn nhiễu -> STFT -> mạng -> iSTFT -> mV -> cắt nhịp khả vi
+#      -> CNN C0 đóng băng -> CE trọng số lớp. Loss khử nhiễu = loss gốc MP-ECGNet qua balancer (denoise_loss: mp), CE là
+#      thành phần thêm với tỉ lệ chuẩn gradient lambda / (1 + lambda). Chỉ DS1_train (nhiễu on-the-fly, 70 % đầu NSTDB).
+#      Chọn epoch theo macro-F1 N/S/V trên DS1_val (nhiễu cố định); chọn lambda với select_seed rồi chạy cho seed còn lại.
+#      Đối chứng lambda = 0 (đúng loss gốc, "chỉ huấn luyện thêm") chỉ seed control_seeds.
+#   3. DS2 một lần cuối: C0, C1, C4 (MP-ECGNet thuần, tính lại với infer_amp), L0, C6; C2 và C4r nạp từ counts.npz cũ.
+#
+# Giảm tính toán (MP-ECGNet chậm khoảng 40 lần U-Net mỗi bước): steps_per_epoch, val_one_noise, infer_amp, control_seeds.
+# Số epoch / steps_per_epoch / finetune.amp: ĐÃ CHỐT phương án A (2026-11-15): C6 20 epoch, C7 30 epoch, 150 bước/epoch, fp32.
+
+experiment: task_aware_mpecgnet_ds4
+classify_config: configs/classify_ds1ds2_cnn.yaml   # -> denoise_config: configs/denoise_mpecgnet_dataset4.yaml
+task: NSV
+input: waveform_rr
+
+denoiser:
+  checkpoint: checkpoints/dataset4/mp_ecgnet_noisy_ref_seed0.pt   # MP-ECGNet thuần (C4), chỉ thấy DS1, không có trong git
+  model: mp_ecgnet
+  sha256_prefix: 59cb1c3330068a4a
+  batch_size: 32                      # suy luận val/DS2 (batch_first: đầu ra không phụ thuộc batch)
+  infer_amp: fp16                     # autocast phần mạng khi suy luận; STFT/iSTFT fp32. null = fp32
+
+c0:
+  seeds: [0, 1, 2]
+
+finetune:
+  mode: frozen
+  condition: C6
+  denoise_loss: mp                    # loss gốc MP-ECGNet + balancer (train.mp_loss của denoise_config)
+  balancer_init: checkpoint           # EMA balancer từ criterion_state của checkpoint thuần
+  lambdas: [0.1, 1.0]                 # CE chiếm 9 % / 50 % chuẩn gradient; chọn trên DS1_val với select_seed
+  control_lambda: 0.0
+  control_seeds: [0]                  # đối chứng lambda = 0 một seed, bộ lọc dùng chung cho 3 CNN (như C4)
+  select_seed: 0
+  optimizer: adam
+  lr: 7.0e-5                          # lr của MP-ECGNet tại best epoch 36: 1e-4 * 0.99^35
+  weight_decay: 0.0
+  batch_size: 16                      # số đoạn 1024 mẫu mỗi bước (như huấn luyện MP-ECGNet)
+  max_epochs: 20                      # phương án A (đã chốt)
+  steps_per_epoch: 150                # epoch = 150 bước đầu của một hoán vị DS1_train (khoảng 21 %)
+  patience: null                      # chạy đủ để lambda = 0 và lambda > 0 cùng số epoch
+  select_include_init: true           # epoch 0 (MP-ECGNet thuần) cũng là ứng viên
+  freeze_bn_stats: true               # MP-ECGNet không có BN: không tác dụng
+  oversample_sv: 1.0
+  grad_clip: null
+  amp: null                           # huấn luyện fp32; fp16 (GradScaler) nhanh hơn nhưng chưa kiểm chứng độ ổn định
+  val_one_noise: true                 # mỗi đoạn DS1_val một loại nhiễu luân phiên (2 536 mẫu, mọi nhịp val một lần)
+  noise_seed: 20265                   # khác val (20261), test (20262), noise_train C2 (20263), thí điểm U-Net (20264)
+  device: auto
+  max_steps_per_epoch: null           # chỉ để đo tốc độ
+
+eval:
+  recompute_c4: true
+  c2_results: results/ds1ds2_cnn_kaggle   # chỉ dùng khi không có paired_results
+  c2_input: waveform_rr
+  paired_results:
+    - {condition: C2, results: results/ds1ds2_cnn_kaggle, key: "{task}__waveform_rr"}
+    - {condition: C4r, results: results/ds1ds2_cnn_filtered, key: "{task}__waveform_rr"}
+  pairs:                              # [A, B] -> hiệu B - A, bootstrap ghép cặp theo bản ghi
+    - [C4, C6]
+    - [L0, C6]
+    - [C2, C6]
+    - [C4r, C6]
+    - [C1, C4]
+    - [C2, C4]
+  snr_table_pairs: [[C4, C6], [C2, C6], [C4r, C6]]
+  criteria:
+    minimum: [C4, C6]                 # tối thiểu: CI(F1 V C6 - C4) > 0
+    good_vs: C2                       # tốt: C6 ≈ hoặc > C2 (macro-F1 và F1 V)
+    pearson_ref: C4                   # ràng buộc: Pearson r C6 >= C4 - max_pearson_drop
+    control: L0
+  bootstrap_samples: 2000
+  bootstrap_seed: 2026
+  sensitivity_exclude_records: [232]
+  too_good_macro_f1: 0.95
+  too_good_f1_s: 0.9
+  max_pearson_drop: 0.05
+  qrs:
+    half_window_ms: 50
+    min_clean_ptp_mv: 0.1
+    log2_range: 4.0
+    bins: 400
+  example: {noise: mix, snr: -5, n_beats: 4, seed: 0, pick_seed: 7}
+  example_conditions: [C4, L0, C6]
+  device: auto
+
+report:
+  title: "C6: MP-ECGNet task-aware (Dataset IV, SNR [-10, 10] dB), CNN {classes} sóng + RR đóng băng"
+  labels:
+    C4: "C4 MP-ECGNet thuần + C0"
+    C4r: "C4r CNN học lại trên tín hiệu lọc MP-ECGNet"
+    L0: "lambda=0 (chỉ loss gốc MP-ECGNet)"
+    C6: "C6 MP-ECGNet task-aware"
+    C7: "C7 MP-ECGNet + CNN task-aware chung"
+
+paths:
+  results_dir: results/task_aware_mpecgnet_ds4
+  checkpoints_dir: checkpoints/task_aware_mpecgnet_ds4
+  log_dir: runs/task_aware_mpecgnet_ds4
+
+debug:
+  max_segments: 40                    # mỗi phần train/val/test
+  device: cpu                         # GPU local: --set debug.device=cuda
+  c0_max_epochs: 2
+  max_epochs: 2
+  seeds: [0, 1]
+  lambdas: [0.1, 1.0]
+  bootstrap_samples: 50
+  suffix: _debug
+  set: {finetune.batch_size: 2, denoiser.batch_size: 4}   # máy ít RAM / GPU 4 GB

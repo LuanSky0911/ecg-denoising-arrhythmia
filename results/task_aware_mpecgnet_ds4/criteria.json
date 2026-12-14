@@ -1,0 +1,37 @@
+{
+  "min_f1v_c6_gt_c4": true,
+  "c6_vs_c2_f1": "nhỏ hơn có ý nghĩa",
+  "c6_vs_c2_macro_f1": "tương đương (CI chứa 0)",
+  "pearson_c4": 0.8753635506658027,
+  "pearson_c6": 0.8820412423363765,
+  "pearson_ok": true,
+  "qrs_ratio_median": {
+    "C1": {
+      "N": 1.0136390408558527,
+      "S": 1.0081657282182095,
+      "V": 1.0143098151666687
+    },
+    "C4": {
+      "N": 0.9331796394523528,
+      "S": 0.9407056327828547,
+      "V": 0.9388588258531967
+    },
+    "L0": {
+      "N": 0.9717171900809356,
+      "S": 0.9938208346881018,
+      "V": 0.9487299910541107
+    },
+    "C6": {
+      "N": 0.9539765557011447,
+      "S": 0.9631417664104823,
+      "V": 0.9563543768171258
+    }
+  },
+  "condition": "C6",
+  "chosen_lambda": 0.1,
+  "warnings": [],
+  "paired_notes": [
+    "C2 nạp từ `results/ds1ds2_cnn_kaggle/counts.npz` (`NSV__waveform_rr`, 3 seed): cùng 22 bản ghi, cùng lưới 4 x 8, cùng số nhịp thật theo từng (nhiễu, SNR, bản ghi, lớp). Nhiễu test sinh từ cùng `Dataset4Data.test_chunks()` (cùng denoise_config, eval_seed) nên cùng tín hiệu nhiễu theo cách dựng.",
+    "C4r nạp từ `results/ds1ds2_cnn_filtered/counts.npz` (`NSV__waveform_rr`, 3 seed): cùng 22 bản ghi, cùng lưới 4 x 8, cùng số nhịp thật theo từng (nhiễu, SNR, bản ghi, lớp). Nhiễu test sinh từ cùng `Dataset4Data.test_chunks()` (cùng denoise_config, eval_seed) nên cùng tín hiệu nhiễu theo cách dựng."
+  ]
+}

@@ -1,0 +1,4 @@
+split,n_segments,n_segments_with_S,n_records,n_records_with_S,records_with_S,beats_N,beats_S,samples_N,samples_S
+train,286,9,15,5,205 209 220 223 234,775,16,6975,144
+val,95,6,15,3,209 220 223,262,6,2358,54
+test,95,5,15,2,209 223,272,5,2448,45

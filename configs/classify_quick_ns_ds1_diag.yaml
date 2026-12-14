@@ -1,0 +1,46 @@
+# Thí nghiệm CHẨN ĐOÁN: vì sao nhánh lọc + RR kém hơn không lọc + RR trong quick_ns_ds1_full.
+# Vẫn là sơ bộ, KHÔNG phải C2/C5/RQ2. Không huấn luyện lại MP-ECGNet, không chạy lại khử nhiễu.
+# Chạy:
+#   python -m src.classification.quick_ns_diag --config configs/classify_quick_ns_ds1_diag.yaml [--debug]
+
+experiment: quick_ns_ds1_diag
+
+# Chỉ đọc: dữ liệu cache, phân fold (fold_assignment.csv) và kết quả early stopping của lần trước.
+source:
+  config: configs/classify_quick_ns_ds1_full.yaml
+  results_dir: results/quick_ns_ds1_full
+
+part_a:
+  p_window_ms: [-250, -100]           # vùng trước QRS chứa sóng P, tính từ R; [đầu, cuối)
+  qrs_window_ms: [-50, 50]            # vùng QRS, tính từ R; [đầu, cuối)
+  n_examples: 6                       # nhịp S ví dụ
+  example_seed: 2026                  # chọn bằng seed, lần lượt qua các bản ghi đủ `example_min_s` nhịp S
+  example_min_s: 30
+
+part_b:
+  # Lấy từ results/quick_ns_ds1_full/train_summary.csv, chỉ dựa trên best_epoch theo validation của lần trước:
+  # trung vị của 60 lượt thuộc 4 nhánh CNN là 10.5, làm tròn lên 11, dùng chung cho cả 4 nhánh để công bằng
+  # (trung vị riêng: khong_loc 4, mp_ecgnet 2, khong_loc_rr 13, mp_ecgnet_rr 17). Chỉ RR có trung vị riêng là 19.
+  fixed_epochs: {cnn: 11, chi_rr: 19}
+  # Tiêu chí kết luận, ghi trước khi chạy, áp dụng cho hiệu lọc+RR - không lọc+RR với epoch cố định:
+  # - "kem_ro": khoảng bootstrap của cả macro-F1 và F1 S đều nằm hẳn dưới 0
+  # - "bien_mat": khoảng của cả hai đều chứa 0, và |hiệu macro-F1| < gap_ratio x |hiệu macro-F1 lần trước| (0.079)
+  # - còn lại: không rõ
+  gap_ratio: 0.5
+
+eval:
+  bootstrap_samples: 2000
+  bootstrap_seed: 2026
+  sensitivity_exclude_records: [209]
+
+paths:
+  results_dir: results/quick_ns_ds1_diag
+  cache_dir: data/processed/quick_ns_ds1_diag   # dự đoán theo nhánh/fold/seed để nối lại được
+
+debug:
+  device: cpu
+  seeds: [0]
+  epochs: 1
+  train_subsample: 20
+  bootstrap_samples: 50
+  suffix: _debug

@@ -1,0 +1,69 @@
+# C7 chính thức (RQ3): fine-tune CHUNG MP-ECGNet Dataset IV + CNN N/S/V (sóng + RR).
+#
+# Kế thừa configs/task_aware_mpecgnet_ds4.yaml (C6) qua base_config; ở đây chỉ ghi phần khác C6.
+# Luồng (python -m src.pipeline.task_aware --config configs/task_aware_joint_mpecgnet_ds4.yaml [--debug] [--time-limit-hours H]):
+#   1. C0: huấn luyện lại đúng như C6 (cùng classify_config, seed) -> so khớp với C0 của C6 (consistency_results).
+#   2. Fine-tune chung: MP-ECGNet khởi tạo từ checkpoint thuần (C4), CNN khởi tạo từ C0 cùng seed. Loss gốc MP-ECGNet +
+#      lambda * CE qua balancer vào MP-ECGNet; CNN nhận lambda * dCE/dθ (Adam, lr_classifier), train mode khi học.
+#      Nhiễu train/thứ tự đoạn sinh như C6 (cùng noise_seed). Chọn epoch/lambda chỉ trên DS1_val. Chỉ DS1.
+#   3. DS2 một lần cuối: chỉ lọc C7 (eval.recompute_c4: false); C0, C1 tính lại; C2, C4r, C4, C6, L0 nạp từ counts.npz cũ
+#      (ghép cặp); chất lượng tín hiệu, tỉ lệ QRS, hình của C4/C6 nạp từ kết quả C6.
+# CẦN chạy C6 (results/task_aware_mpecgnet_ds4) trước.
+
+base_config: configs/task_aware_mpecgnet_ds4.yaml
+experiment: task_aware_joint_mpecgnet_ds4
+
+finetune:
+  mode: joint
+  condition: C7
+  lambdas: [0.1, 1.0]
+  control_lambda: null                # không chạy đối chứng lambda = 0 riêng: nạp L0 của C6
+  control_seeds: null
+  lr: 7.0e-5                          # MP-ECGNet (như C6)
+  lr_classifier: 1.0e-4               # CNN
+  weight_decay_classifier: null
+  max_epochs: 30                      # phương án A (đã chốt)
+  patience: null
+  # denoise_loss, balancer_init, batch_size, steps_per_epoch, val_one_noise, amp, noise_seed: giữ như C6
+
+eval:
+  recompute_c4: false                 # không lọc lại DS2 bằng MP-ECGNet thuần: nạp C4 từ kết quả C6
+  pairs:
+    - [C2, C7]
+    - [C4r, C7]
+    - [C6, C7]
+    - [C4, C7]
+    - [C4, C6]
+    - [L0, C6]
+  snr_table_pairs: [[C2, C7], [C4r, C7], [C6, C7]]
+  paired_results:
+    - {condition: C2, results: results/ds1ds2_cnn_kaggle, key: "{task}__waveform_rr"}
+    - {condition: C4r, results: results/ds1ds2_cnn_filtered, key: "{task}__waveform_rr"}
+    - {condition: C4, results: results/task_aware_mpecgnet_ds4, key: "{task}__C4"}
+    - {condition: C6, results: results/task_aware_mpecgnet_ds4, key: "{task}__C6"}
+    - {condition: L0, results: results/task_aware_mpecgnet_ds4, key: "{task}__L0"}
+  consistency_results:
+    results: results/task_aware_mpecgnet_ds4
+    conditions: [C0, C1]
+  quality_from: {C4: results/task_aware_mpecgnet_ds4, C6: results/task_aware_mpecgnet_ds4}
+  qrs_from: {C4: results/task_aware_mpecgnet_ds4, C6: results/task_aware_mpecgnet_ds4}
+  example_from: results/task_aware_mpecgnet_ds4
+  example_conditions: [C4, C6, C7]
+  criteria:
+    minimum: [C6, C7]                 # tối thiểu: CI(F1 V C7 - C6) > 0 ...
+    minimum_or_vs: C4r                # ... hoặc C7 ≈/> C4r ở cả F1 V và macro-F1
+    good_vs: C2
+    pearson_ref: C4
+    control: null
+
+report:
+  title: "C7: MP-ECGNet + CNN task-aware chung (Dataset IV, SNR [-10, 10] dB), CNN {classes} sóng + RR"
+
+paths:
+  results_dir: results/task_aware_joint_mpecgnet_ds4
+  checkpoints_dir: checkpoints/task_aware_joint_mpecgnet_ds4
+  log_dir: runs/task_aware_joint_mpecgnet_ds4
+
+debug:
+  lambdas: [0.1, 1.0]
+  debug_results_dirs: [results/task_aware_mpecgnet_ds4]   # debug: nạp C4/C6/L0 từ results/task_aware_mpecgnet_ds4_debug

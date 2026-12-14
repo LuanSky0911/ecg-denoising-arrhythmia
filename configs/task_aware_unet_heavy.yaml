@@ -1,0 +1,81 @@
+# Thí điểm C6 (RQ3): fine-tune task-aware U-Net 1D nhiễu cực nặng [-20, -10] dB, CNN N/S/V, đầu vào sóng + RR.
+#
+# Luồng (python -m src.pipeline.task_aware --config configs/task_aware_unet_heavy.yaml [--debug] [--time-limit-hours H]):
+#   1. C0: CNN sóng + RR, N/S/V, huấn luyện trên nhịp SẠCH DS1_train, chọn epoch theo macro-F1 trên DS1_val sạch, seed c0.seeds.
+#   2. Fine-tune U-Net (khởi tạo từ unet.checkpoint): đoạn nhiễu -> U-Net -> đoạn lọc (mV) -> cắt nhịp quanh R (indexing khả vi,
+#      z-score như pipeline numpy) -> CNN C0 đóng băng -> CE có trọng số lớp.
+#      Loss = MSE(đầu ra, đoạn sạch; thang noisy_ref như khi huấn luyện U-Net) + lambda * CE.
+#      Chỉ DS1_train, nhiễu on-the-fly theo Dataset4Data (70 % đầu NSTDB, SNR U[-20, -10]). Chọn epoch theo macro-F1 N/S/V trên
+#      DS1_val nhiễu cố định. Chọn lambda trên DS1_val với seed finetune.select_seed, rồi chạy lambda đó cho các seed còn lại.
+#      Đối chứng lambda = 0 (chỉ MSE, cùng quy trình, cùng nhiễu/thứ tự batch) cho mọi seed.
+#   3. Đánh giá DS2 một lần cuối: C0, C1, C4, lambda0, C6 (+ C2 nạp từ eval.c2_results nếu ghép cặp được).
+#
+# CNN, RR, cửa sổ nhịp, siêu tham số huấn luyện CNN và dữ liệu nhiễu lấy từ classify_config (và denoise_config của nó),
+# nên C0 dùng đúng kiến trúc/huấn luyện của C2 (`results/ds1ds2_cnn_unet_heavy`), chỉ khác dữ liệu train (sạch thay vì nhiễu).
+
+experiment: task_aware_unet_heavy
+classify_config: configs/classify_ds1ds2_cnn_unet_heavy.yaml
+task: NSV                 # khóa trong classify_config.tasks
+input: waveform_rr        # sóng + RR
+
+unet:
+  checkpoint: checkpoints/dataset4_unet_heavy/unet1d_noisy_ref_seed0.pt   # U-Net thuần (C4), không có trong git
+  model: unet1d
+  sha256_prefix: 1b365e476ce4         # null = không kiểm tra
+  batch_size: 64                      # suy luận (BN eval nên không phụ thuộc batch)
+
+c0:
+  seeds: [0, 1, 2]                    # mỗi seed C0 -> một lần fine-tune (C6) và một đối chứng lambda = 0
+
+finetune:
+  lambdas: [0.01, 0.1, 1.0]           # lưới chọn trên DS1_val với select_seed
+  control_lambda: 0.0                 # đối chứng "chỉ huấn luyện thêm bằng MSE"
+  select_seed: 0
+  optimizer: adam
+  lr: 1.0e-4
+  weight_decay: 0.0
+  batch_size: 16                      # số ĐOẠN 1024 mẫu mỗi bước (như huấn luyện U-Net)
+  max_epochs: 30                      # chạy đủ (patience null) để lambda = 0 và lambda > 0 có cùng số epoch
+  patience: null
+  select_include_init: true           # epoch 0 (U-Net thuần) cũng là ứng viên; nếu không epoch nào hơn thì C6 = C4 của seed đó
+  freeze_bn_stats: true               # BN của U-Net giữ running mean/var (eval); gamma/beta vẫn học
+  oversample_sv: 1.0                  # 1 = không cân bằng thêm (đã có CE trọng số lớp); > 1: đoạn có nhịp S/V được rút nhiều hơn
+  grad_clip: null
+  noise_seed: 20264                   # nhiễu epoch e của seed s: default_rng([noise_seed, s, e]); khác noise_train.seed của C2
+  device: auto
+  max_steps_per_epoch: null           # chỉ để đo tốc độ
+
+eval:
+  c2_results: results/ds1ds2_cnn_unet_heavy   # counts.npz của CNN huấn luyện trên tín hiệu nhiễu (C2)
+  c2_input: waveform_rr
+  pairs:                              # [A, B] -> hiệu B - A, bootstrap ghép cặp theo bản ghi
+    - [C4, C6]
+    - [C2, C6]
+    - [L0, C6]
+    - [C1, C6]
+    - [C1, C4]
+    - [C4, L0]
+    - [C2, C4]
+  bootstrap_samples: 2000
+  bootstrap_seed: 2026
+  sensitivity_exclude_records: [232]
+  too_good_macro_f1: 0.95
+  too_good_f1_s: 0.9
+  max_pearson_drop: 0.05              # ràng buộc: Pearson r C6 >= C4 - 0.05 (trung bình 20 tổ hợp, 3 seed)
+  example: {noise: mix, snr: -15, n_beats: 4, seed: 0, pick_seed: 7}   # hình vài nhịp V trên DS2
+  device: auto
+
+paths:
+  results_dir: results/task_aware_unet_heavy
+  checkpoints_dir: checkpoints/task_aware_unet_heavy
+  log_dir: runs/task_aware_unet_heavy
+
+debug:
+  max_segments: 60                    # mỗi phần train/val/test
+  device: cpu
+  c0_max_epochs: 2
+  max_epochs: 2
+  seeds: [0, 1]
+  lambdas: [0.1, 1.0]
+  bootstrap_samples: 50
+  suffix: _debug

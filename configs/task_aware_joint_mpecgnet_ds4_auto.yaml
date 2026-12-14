@@ -1,0 +1,54 @@
+# Pha 2 C7 (RQ3) với R-PEAK TỰ ĐỘNG + căn đỉnh ±50 ms: fine-tune CHUNG MP-ECGNet (từ C4 thuần) + CNN (từ C0 autobeat cùng seed).
+# Kế thừa configs/task_aware_mpecgnet_ds4_auto.yaml (C6 auto); phần joint giống configs/task_aware_joint_mpecgnet_ds4.yaml.
+# CẦN chạy C6 auto trước (results/task_aware_mpecgnet_ds4_auto: C6, L0 để ghép cặp).
+#
+# Chạy: python -m src.pipeline.task_aware_auto --config configs/task_aware_joint_mpecgnet_ds4_auto.yaml [--debug] [--time-limit-hours H]
+# Kaggle: 2 phiên (phiên 1 fine-tune ~8-9 h, thoát mã 3 nếu hết giờ; phiên 2 RESUME_FROM -> đánh giá DS2 ~3 h).
+
+base_config: configs/task_aware_mpecgnet_ds4_auto.yaml
+experiment: task_aware_joint_mpecgnet_ds4_auto
+
+finetune:
+  mode: joint
+  condition: C7
+  lambdas: [0.1, 1.0]                 # như C7 cũ: chọn lambda trên DS1_val (macro-F1 đầu-cuối) với select_seed
+  control_lambda: null                # không chạy đối chứng riêng: L0 nạp từ C6 auto
+  control_seeds: null
+  lr_classifier: 1.0e-4
+  weight_decay_classifier: null
+  max_epochs: 30
+  patience: null
+
+eval:
+  stored_results:
+    - {results: results/ds1ds2_autobeat_c0diag/realign, conditions: [C0, C1, C2, C4, C4r]}
+    - {results: results/task_aware_mpecgnet_ds4_auto, conditions: [C6, L0]}
+  report_conditions: [C0, C1, C2, C4, C4r, L0, C6, C7]
+  pairs:
+    - [C2, C7]
+    - [C4r, C7]
+    - [C6, C7]
+    - [C4, C7]
+    - [C4, C6]
+    - [L0, C6]
+  snr_table_pairs: [[C2, C7], [C4r, C7], [C6, C7]]
+  rpeak_pairs: [["C1 (nhiễu)", C7], ["C4 (MP-ECGNet thuần)", C7], [C6, C7], [clean, C7]]
+
+report:
+  title: "C7: MP-ECGNet + CNN task-aware chung (Dataset IV, SNR [-10, 10] dB), CNN {classes} sóng + RR"
+
+paths:
+  results_dir: results/task_aware_joint_mpecgnet_ds4_auto
+  checkpoints_dir: checkpoints/task_aware_joint_mpecgnet_ds4_auto
+  log_dir: runs/task_aware_joint_mpecgnet_ds4_auto
+
+debug:
+  lambdas: [0.1, 1.0]
+  set:
+    finetune.batch_size: 2
+    denoiser.batch_size: 4
+    finetune.refresh_every: 1
+    eval.stored_results:
+      - {results: results/ds1ds2_autobeat_c0diag/realign_debug, conditions: [C0, C1, C2, C4, C4r]}
+      - {results: results/task_aware_mpecgnet_ds4_auto_debug, conditions: [C6, L0]}
+    eval.rpeak_reference: results/ds1ds2_autobeat_c0diag/realign_debug/rpeak_det_counts.npz

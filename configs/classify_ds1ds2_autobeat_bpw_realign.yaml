@@ -1,0 +1,24 @@
+# C3r có căn đỉnh R ±50 ms (độ nhạy): như classify_ds1ds2_autobeat_bpw.yaml + detector.realign_ms như
+# classify_ds1ds2_autobeat_realign.yaml. Dùng chung tín hiệu lọc bandpass + wavelet với bản không căn; C2, C4r và R-peak
+# MP-ECGNet nạp từ bản realign cũ (results/ds1ds2_autobeat_c0diag/realign).
+#
+# Chạy: python -m src.classification.autobeat --config configs/classify_ds1ds2_autobeat_bpw_realign.yaml --stage all [--debug]
+
+base_config: configs/classify_ds1ds2_autobeat_bpw.yaml
+experiment: ds1ds2_autobeat_bpw_realign
+
+detector:
+  realign_ms: 50
+
+eval:
+  stored_results:
+    - {results: results/ds1ds2_autobeat_c0diag/realign, conditions: [C2, C4r]}
+  stored_rpeak:
+    mpecgnet: data/processed/ds1ds2_autobeat_realign/beats
+
+paths:
+  results_dir: results/ds1ds2_autobeat_bpw/realign
+  cache_dir: data/processed/ds1ds2_autobeat_bpw_realign
+  checkpoints_dir: checkpoints/ds1ds2_autobeat_bpw/realign
+  log_dir: runs/ds1ds2_autobeat_bpw/realign
+  filtered_dir: data/processed/ds1ds2_autobeat_bpw/filtered   # tín hiệu lọc bandpass + wavelet dùng chung với bản không căn

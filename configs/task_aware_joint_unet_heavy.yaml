@@ -1,0 +1,79 @@
+# C7 (RQ3, thí điểm): fine-tune CHUNG U-Net 1D + CNN N/S/V (sóng + RR), nhiễu cực nặng [-20, -10] dB.
+#
+# Kế thừa toàn bộ configs/task_aware_unet_heavy.yaml (C6) qua base_config; ở đây chỉ ghi phần khác C6.
+# Luồng (python -m src.pipeline.task_aware --config configs/task_aware_joint_unet_heavy.yaml [--debug] [--time-limit-hours H]):
+#   1. C0: huấn luyện lại đúng như C6 (cùng classify_config, seed, tham số) -> phải trùng C0 của C6 (kiểm tra ở bước 4).
+#   2. Fine-tune chung: U-Net khởi tạo từ checkpoint thuần (C4), CNN khởi tạo từ C0 cùng seed.
+#      Loss = MSE(noisy_ref) + lambda * CE (trọng số lớp như C6), gradient vào CẢ U-Net và CNN.
+#      CNN ở train mode khi học (BN cập nhật, dropout bật); BN U-Net cố định như C6. Adam, lr riêng cho CNN.
+#      Nhiễu train/thứ tự đoạn sinh như C6 (cùng noise_seed). Chọn epoch theo macro-F1 N/S/V trên DS1_val (epoch 0 = C4 với C0
+#      cũng là ứng viên); chọn lambda trên DS1_val với seed 0, rồi chạy lambda đó cho seed 1, 2. Chỉ DS1.
+#   3. DS2 một lần cuối: C0, C1, C4, C7 (CNN C7 cùng seed) tính lại; C6 nạp lại từ checkpoint nếu có (chất lượng tín hiệu,
+#      tỉ lệ biên độ QRS, hình); C2, C4r, C6, lambda0 nạp từ counts.npz cũ để ghép cặp.
+#   4. Kiểm tra nhất quán C0/C1/C4 (và C6 nếu nạp lại) với results/task_aware_unet_heavy/counts.npz.
+
+base_config: configs/task_aware_unet_heavy.yaml
+experiment: task_aware_joint_unet_heavy
+
+finetune:
+  mode: joint                         # CNN mở băng
+  condition: C7
+  lambdas: [0.1, 1.0]                 # chọn trên DS1_val với select_seed
+  control_lambda: null                # không chạy đối chứng lambda = 0 riêng; dùng lambda0 của C6 (nạp từ counts.npz)
+  lr: 1.0e-4                          # U-Net (như C6)
+  lr_classifier: 1.0e-4               # CNN; null = bằng lr
+  weight_decay_classifier: null       # null = bằng weight_decay (0)
+  max_epochs: 40
+  patience: null
+  # noise_seed, batch_size, select_seed, select_include_init, freeze_bn_stats, oversample_sv, grad_clip: giữ như C6
+
+eval:
+  # [A, B] -> hiệu B - A, bootstrap ghép cặp theo bản ghi (mọi bản ghi và bỏ 232)
+  pairs:
+    - [C6, C7]
+    - [C2, C7]
+    - [C4r, C7]
+    - [C4, C7]
+    - [C1, C7]
+    - [C0, C7]
+    - [C4, C6]
+    - [C2, C6]
+  snr_table_pairs: [[C6, C7], [C2, C7], [C4r, C7]]
+  # Điều kiện nạp từ lần chạy trước; chỉ dùng khi ghép cặp được (cùng bản ghi, lưới, số nhịp thật theo lớp).
+  paired_results:
+    - {condition: C2, results: results/ds1ds2_cnn_unet_heavy, key: "{task}__waveform_rr"}
+    - {condition: C4r, results: results/ds1ds2_cnn_unet_heavy_filtered, key: "{task}__waveform_rr"}
+    - {condition: C6, results: results/task_aware_unet_heavy, key: "{task}__C6"}
+    - {condition: L0, results: results/task_aware_unet_heavy, key: "{task}__L0"}
+  # So C0/C1/C4 (và C6 nạp lại) tính trong lần này với kết quả C6 đã lưu; không dùng trong phân tích.
+  consistency_results:
+    results: results/task_aware_unet_heavy
+    conditions: [C0, C1, C4]
+  quality_from: {C6: results/task_aware_unet_heavy}   # khi không nạp lại được U-Net C6
+  # U-Net C6 (tùy chọn): ft_lam<lambda>_seed<s>.pt. Không có thì bỏ tỉ lệ QRS / hình cho C6.
+  reference_finetune:
+    condition: C6
+    checkpoints_dir: checkpoints/task_aware_unet_heavy/ft_0a2ccb1da653
+    lambda: 1.0
+  criteria:
+    minimum: [C6, C7]                 # tối thiểu: CI(F1 V C7 - C6) > 0
+    good_vs: C2                       # tốt: C7 ≈ (CI chứa 0) hoặc > C2, macro-F1 và F1 V
+    pearson_ref: C4                   # ràng buộc: Pearson r C7 >= C4 - max_pearson_drop
+    control: null
+  qrs:
+    half_window_ms: 50                # cửa sổ quanh R (annotation)
+    min_clean_ptp_mv: 0.1             # bỏ nhịp QRS sạch quá nhỏ
+    log2_range: 4.0                   # histogram log2 tỉ lệ trong [-4, 4] (1/16 .. 16 lần), giá trị ngoài dồn vào biên
+    bins: 400
+  example_conditions: [C4, C6, C7]
+
+report:
+  title: "Thí điểm C7: U-Net + CNN task-aware chung, nhiễu cực nặng, CNN {classes} sóng + RR"
+
+paths:
+  results_dir: results/task_aware_joint_unet_heavy
+  checkpoints_dir: checkpoints/task_aware_joint_unet_heavy
+  log_dir: runs/task_aware_joint_unet_heavy
+
+debug:
+  lambdas: [0.1, 1.0]

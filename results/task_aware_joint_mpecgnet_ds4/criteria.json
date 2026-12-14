@@ -1,0 +1,61 @@
+{
+  "min_f1v_c7_gt_c6": true,
+  "min_alt_c7_ge_c4r": true,
+  "minimum_ok": true,
+  "c7_vs_c2_f1": "tương đương (CI chứa 0)",
+  "c7_vs_c2_macro_f1": "tương đương (CI chứa 0)",
+  "pearson_c4": 0.8753635506658027,
+  "pearson_c7": 0.8812191305310573,
+  "pearson_ok": true,
+  "qrs_ratio_median": {
+    "C1": {
+      "N": 1.0136390408558527,
+      "S": 1.0081657282182095,
+      "V": 1.0143098151666687
+    },
+    "C6": {
+      "N": 0.9539765557011447,
+      "S": 0.9631417664104823,
+      "V": 0.9563543768171258
+    },
+    "C4": {
+      "N": 0.9331796394523528,
+      "S": 0.9407056327828547,
+      "V": 0.9388588258531967
+    },
+    "C7": {
+      "N": 0.99116303518938,
+      "S": 0.9951754192320927,
+      "V": 0.9861336423972888
+    }
+  },
+  "consistency": {
+    "C0": {
+      "identical": true,
+      "beats_changed": 0,
+      "beats_total": 3802848,
+      "frac_changed": 0.0
+    },
+    "C1": {
+      "identical": true,
+      "beats_changed": 0,
+      "beats_total": 3802848,
+      "frac_changed": 0.0
+    }
+  },
+  "condition": "C7",
+  "chosen_lambda": 0.1,
+  "warnings": [],
+  "paired_notes": [
+    "C2 nạp từ `results/ds1ds2_cnn_kaggle/counts.npz` (`NSV__waveform_rr`, 3 seed): cùng 22 bản ghi, cùng lưới 4 x 8, cùng số nhịp thật theo từng (nhiễu, SNR, bản ghi, lớp). Nhiễu test sinh từ cùng `Dataset4Data.test_chunks()` (cùng denoise_config, eval_seed) nên cùng tín hiệu nhiễu theo cách dựng.",
+    "C4r nạp từ `results/ds1ds2_cnn_filtered/counts.npz` (`NSV__waveform_rr`, 3 seed): cùng 22 bản ghi, cùng lưới 4 x 8, cùng số nhịp thật theo từng (nhiễu, SNR, bản ghi, lớp). Nhiễu test sinh từ cùng `Dataset4Data.test_chunks()` (cùng denoise_config, eval_seed) nên cùng tín hiệu nhiễu theo cách dựng.",
+    "C4 nạp từ `results/task_aware_mpecgnet_ds4/counts.npz` (`NSV__C4`, 3 seed): cùng 22 bản ghi, cùng lưới 4 x 8, cùng số nhịp thật theo từng (nhiễu, SNR, bản ghi, lớp). Nhiễu test sinh từ cùng `Dataset4Data.test_chunks()` (cùng denoise_config, eval_seed) nên cùng tín hiệu nhiễu theo cách dựng.",
+    "C6 nạp từ `results/task_aware_mpecgnet_ds4/counts.npz` (`NSV__C6`, 3 seed): cùng 22 bản ghi, cùng lưới 4 x 8, cùng số nhịp thật theo từng (nhiễu, SNR, bản ghi, lớp). Nhiễu test sinh từ cùng `Dataset4Data.test_chunks()` (cùng denoise_config, eval_seed) nên cùng tín hiệu nhiễu theo cách dựng.",
+    "L0 nạp từ `results/task_aware_mpecgnet_ds4/counts.npz` (`NSV__L0`, 3 seed): cùng 22 bản ghi, cùng lưới 4 x 8, cùng số nhịp thật theo từng (nhiễu, SNR, bản ghi, lớp). Nhiễu test sinh từ cùng `Dataset4Data.test_chunks()` (cùng denoise_config, eval_seed) nên cùng tín hiệu nhiễu theo cách dựng.",
+    "Chất lượng tín hiệu C4 (RMSE, Pearson r, SNR_imp) lấy từ `results/task_aware_mpecgnet_ds4/signal_quality.csv`.",
+    "Chất lượng tín hiệu C6 (RMSE, Pearson r, SNR_imp) lấy từ `results/task_aware_mpecgnet_ds4/signal_quality.csv`.",
+    "Tỉ lệ biên độ QRS C4 nạp từ `results/task_aware_mpecgnet_ds4/qrs_hist.npz` (cùng bin, lớp, lưới; histogram C1 trùng lần này).",
+    "Tỉ lệ biên độ QRS C6 nạp từ `results/task_aware_mpecgnet_ds4/qrs_hist.npz` (cùng bin, lớp, lưới; histogram C1 trùng lần này).",
+    "Hình nhịp V: thêm C4, L0, C6 từ `results/task_aware_mpecgnet_ds4/example_beats.npz` (cùng nhịp, cùng tín hiệu)."
+  ]
+}

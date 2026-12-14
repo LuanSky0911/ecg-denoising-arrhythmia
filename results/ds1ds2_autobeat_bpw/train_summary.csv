@@ -1,0 +1,4 @@
+condition,input,seed,best_epoch,best_val_macro_f1,epochs_run,train_time_s
+C3r,waveform_rr,0,17,0.42968735139729725,25,29.584835300000123
+C3r,waveform_rr,1,9,0.41640581413880756,17,19.36091350000015
+C3r,waveform_rr,2,17,0.4312536356094039,25,28.37164350000012

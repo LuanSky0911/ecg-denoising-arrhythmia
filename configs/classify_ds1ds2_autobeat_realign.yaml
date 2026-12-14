@@ -1,0 +1,29 @@
+# Pha 1 với căn đỉnh R (chính thức cho Pha 2): như classify_ds1ds2_autobeat.yaml, thêm căn mỗi đỉnh neurokit về cực đại
+# |ecg_clean| trong ±50 ms cho MỌI điều kiện (chẩn đoán 2026-11-21: C0 0.567 -> 0.613, C4r - C2 +0.104).
+# Kết quả/checkpoint chính là của lần chạy chẩn đoán `realign` (cùng cache_key/run_key), nên không phải chạy lại.
+#
+# Chạy: python -m src.classification.autobeat --config configs/classify_ds1ds2_autobeat_realign.yaml --stage <...> [--debug]
+# Pha 2 (task_aware_*_auto) nạp CNN C0 từ paths.checkpoints_dir/<run_key>/C0_waveform_rr_seed{0,1,2}.pt và counts.npz ở results_dir.
+
+base_config: configs/classify_ds1ds2_autobeat.yaml
+experiment: ds1ds2_autobeat_realign
+
+detector:
+  realign_ms: 50
+
+eval:
+  pairs:
+    - [C1, C4]
+    - [C2, C4r]
+    - [C2, C4]
+    - [C1, C2]
+    - [C4, C4r]
+    - [C4r, C0]
+    - [C2, C0]
+
+paths:
+  results_dir: results/ds1ds2_autobeat_c0diag/realign
+  cache_dir: data/processed/ds1ds2_autobeat_realign
+  checkpoints_dir: checkpoints/ds1ds2_autobeat_c0diag/realign
+  log_dir: runs/ds1ds2_autobeat_c0diag/realign
+  filtered_dir: data/processed/ds1ds2_autobeat/filtered   # tín hiệu lọc MP-ECGNet dùng chung với autobeat (không căn)

@@ -1,0 +1,47 @@
+# Pha 2 C6 (RQ3) với R-PEAK TỰ ĐỘNG + căn đỉnh ±50 ms: fine-tune task-aware MP-ECGNet Dataset IV, CNN C0 autobeat đóng băng.
+# Kế thừa configs/task_aware_mpecgnet_ds4.yaml (loss, lr, batch, 20 epoch x 150 bước, noise_seed, infer_amp, ...); chỉ ghi phần khác.
+#
+# Chạy: python -m src.pipeline.task_aware_auto --config configs/task_aware_mpecgnet_ds4_auto.yaml [--debug] [--time-limit-hours H]
+#       ... --benchmark-refresh   (đo một lần làm mới bảng nhịp + một lần val)
+# Đã duyệt (2026-11-21): chỉ lambda = 1 (3 seed) + đối chứng lambda = 0 (seed 0); làm mới đỉnh mỗi 5 epoch (phương án c).
+# Cần (local hoặc trong repo trên Kaggle): checkpoint C0 autobeat đã căn (autobeat_config -> checkpoints_dir/<run_key>/C0_waveform_rr_seed*.pt),
+# results/ds1ds2_autobeat_c0diag/realign/{counts,counts_nojoint,rpeak_det_counts}.npz.
+
+base_config: configs/task_aware_mpecgnet_ds4.yaml
+experiment: task_aware_mpecgnet_ds4_auto
+autobeat_config: configs/classify_ds1ds2_autobeat_realign.yaml   # dữ liệu liên tục, bộ phát hiện + căn đỉnh, CNN C0, kết quả Pha 1
+
+finetune:
+  lambdas: [1.0]                      # đã duyệt: bỏ lambda = 0.1 (không chọn lambda; select_seed chỉ để chạy seed 0 trước)
+  refresh_every: 5                    # làm mới đỉnh/RR trên đầu ra bộ khử nhiễu hiện tại mỗi 5 epoch (khối 0: MP-ECGNet thuần)
+  val_one_noise: true                 # bắt buộc với R-peak tự động (mỗi đoạn val đúng một lần -> ghép liên tục)
+
+eval:
+  recompute_c4: false                 # C4 (MP-ECGNet thuần + C0) nạp từ Pha 1 đã căn, cùng nhiễu test -> ghép cặp
+  stored_results:
+    - {results: results/ds1ds2_autobeat_c0diag/realign, conditions: [C0, C1, C2, C4, C4r]}
+  rpeak_reference: results/ds1ds2_autobeat_c0diag/realign/rpeak_det_counts.npz
+  report_conditions: [C0, C1, C2, C4, C4r, L0, C6]
+  pairs:                              # [A, B] -> hiệu B - A, bootstrap ghép cặp theo bản ghi DS2
+    - [C4, C6]
+    - [L0, C6]
+    - [C2, C6]
+    - [C4r, C6]
+    - [C1, C4]
+    - [C2, C4r]
+  snr_table_pairs: [[C4, C6], [C2, C6], [C4r, C6]]
+  rpeak_pairs: [["C1 (nhiễu)", C6], ["C4 (MP-ECGNet thuần)", C6], ["C4 (MP-ECGNet thuần)", L0], [clean, C6]]
+
+paths:
+  results_dir: results/task_aware_mpecgnet_ds4_auto
+  checkpoints_dir: checkpoints/task_aware_mpecgnet_ds4_auto
+  log_dir: runs/task_aware_mpecgnet_ds4_auto
+
+debug:                                # dữ liệu debug do autobeat_config (--debug) quyết định: đoạn liên tiếp vài bản ghi
+  lambdas: [1.0]
+  set:
+    finetune.batch_size: 2
+    denoiser.batch_size: 4
+    finetune.refresh_every: 1
+    eval.stored_results: [{results: results/ds1ds2_autobeat_c0diag/realign_debug, conditions: [C0, C1, C2, C4, C4r]}]
+    eval.rpeak_reference: results/ds1ds2_autobeat_c0diag/realign_debug/rpeak_det_counts.npz

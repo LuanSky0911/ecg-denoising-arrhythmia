@@ -1,0 +1,62 @@
+# Thí nghiệm SƠ BỘ: hai CNN phân loại N/S trên tập test Dataset I (giao thức cũ), một không lọc, một lọc
+# bằng MP-ECGNet. KHÔNG phải C2/C5, KHÔNG phải kết quả RQ2 (không inter-patient).
+# Giả định (bạn của user chưa xác nhận): 2 lớp N, S; dữ liệu = 4 284 mẫu test Dataset I.
+# Chạy:
+#   python -m src.classification.quick_two_class --config configs/classify_quick_ns_ds1.yaml [--debug]
+
+experiment: quick_ns_ds1
+
+# Config nguồn của tập test và kiến trúc, không bật tùy chọn mới (batch_first=True như r1).
+denoise_config: configs/denoise_mpecgnet_dataset1.yaml
+
+denoiser:
+  model: mp_ecgnet
+  protocol: independent
+  checkpoint: checkpoints/dataset1_mpecgnet/mp_ecgnet_independent_seed0.pt   # r2 (Kaggle mpecgnet-ds1-s0-r2)
+  expected_best_epoch: 85             # r2; r1 là 72
+  expected_test_rmse: 0.03466856182078113   # metrics.csv của lượt r2 (0.0347); r1 là 0.03558
+  rmse_tolerance: 5.0e-4              # lệch hơn mức này -> dừng
+  batch_size: 16
+  device: auto
+
+beats:
+  classes: [N, S]                     # nhịp thuộc V/F/Q bị loại
+  before: 90
+  after: 110
+
+split:
+  fractions: {train: 0.6, val: 0.2, test: 0.2}   # theo đoạn sạch gốc
+  seed: 2026
+  min_test_s_beats: 30                # dưới mức này báo "không đáng tin"
+
+model:
+  channels: [16, 32, 64, 64]
+  kernel_size: 7
+  dropout: 0.2
+
+train:
+  seeds: [0, 1, 2]
+  device: auto
+  batch_size: 256
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  max_epochs: 40
+  patience: 8                         # early stopping theo macro-F1 val
+
+eval:
+  bootstrap_samples: 2000             # bootstrap theo đoạn sạch cho hiệu (lọc - không lọc)
+  bootstrap_seed: 2026
+  too_good_macro_f1: 0.95             # ghi chú nội bộ của nhóm: vượt -> kiểm tra rò rỉ trước khi báo cáo
+  too_good_f1_s: 0.9
+
+paths:
+  results_dir: results/quick_ns_ds1
+  cache_dir: data/processed/quick_ns_ds1
+
+debug:
+  max_segments: 400
+  device: cpu
+  max_epochs: 2
+  seeds: [0]
+  bootstrap_samples: 50
+  suffix: _debug

@@ -1,0 +1,100 @@
+# Phân loại N/S/V trên inter-patient DS1/DS2 với R-PEAK TỰ ĐỘNG (Pha 1 RQ2, theo yêu cầu GVHD 2026-11-19).
+#
+# Khác các thí nghiệm trước (ds1ds2_cnn, task_aware_*): vị trí nhịp và 8 đặc trưng RR KHÔNG lấy từ annotation nữa, mà từ
+# đỉnh do neurokit2 phát hiện trên CHÍNH tín hiệu mỗi điều kiện nhìn thấy (sạch / nhiễu / đã lọc MP-ECGNet). Annotation chỉ
+# dùng để gán nhãn (ghép một-một trong ±label_tolerance_ms) và để chấm điểm.
+#
+# Dữ liệu, nhiễu train/val/test, cửa sổ nhịp, định nghĩa RR, CNN và siêu tham số huấn luyện lấy NGUYÊN từ classify_config
+# (-> denoise_config Dataset IV), để chỉ khác đúng một yếu tố là nguồn vị trí nhịp/RR.
+#
+# Chạy (từng giai đoạn, giai đoạn nào cũng chạy tiếp được từ cache):
+#   python -m src.classification.autobeat --config configs/classify_ds1ds2_autobeat.yaml --stage denoise   # GPU, ~2 h
+#   python -m src.classification.autobeat --config configs/classify_ds1ds2_autobeat.yaml --stage detect
+#   python -m src.classification.autobeat --config configs/classify_ds1ds2_autobeat.yaml --stage train
+#   python -m src.classification.autobeat --config configs/classify_ds1ds2_autobeat.yaml --stage evaluate
+#   python -m src.classification.autobeat --config configs/classify_ds1ds2_autobeat.yaml --stage report
+#   (--stage all = lần lượt cả năm; --debug = tập con nhỏ, thư mục có hậu tố _debug)
+
+experiment: ds1ds2_autobeat
+classify_config: configs/classify_ds1ds2_cnn.yaml   # beats, rr, model, train, noise_train, denoise_config
+task: NSV                                           # khóa trong classify_config.tasks
+
+denoiser:                                           # MP-ECGNet thuần Dataset IV (C4/C4r), chỉ thấy DS1
+  checkpoint: checkpoints/dataset4/mp_ecgnet_noisy_ref_seed0.pt
+  model: mp_ecgnet
+  sha256_prefix: 59cb1c3330068a4a
+  batch_size: 32
+  infer_amp: fp16                                   # như C4/C6/C7 trong task_aware_mpecgnet_ds4 (STFT/iSTFT fp32)
+  device: auto
+
+detector:                                           # như configs/rpeak_eval_heavy.yaml, nhưng trên tín hiệu LIÊN TỤC
+  clean_method: neurokit                            # nk.ecg_clean
+  peaks_method: neurokit                            # nk.ecg_peaks
+  pad_ms: 500                                       # đệm phản xạ 2 đầu bản ghi ('neurokit' bỏ đỉnh trong 0,3 s đầu)
+  pad_mode: reflect
+
+matching:
+  label_tolerance_ms: 150                           # ghép đỉnh - annotation nhịp để GÁN NHÃN (AAMI EC57)
+  rpeak_tolerance_ms: 50                            # ghép để đo Se/+P/F1 phát hiện R-peak (như rpeak_eval)
+  joint_band_ms: 100                                # vùng ±100 ms quanh mối nối hai đoạn 1024 mẫu (phân tích biên đoạn)
+
+beats:
+  cut_pad_mode: edge                                # đỉnh sát đầu/cuối bản ghi: đệm biên để cửa sổ nhịp luôn cắt được
+
+train_conditions:                                   # bộ phân loại -> loại tín hiệu DS1 (train và val) dùng để học/chọn epoch
+  C0: clean
+  C2: noisy
+  C4r: filtered
+
+test_conditions:                                    # điều kiện DS2 -> (tín hiệu, bộ phân loại)
+  C0: {signal: clean, classifier: C0}
+  C1: {signal: noisy, classifier: C0}
+  C2: {signal: noisy, classifier: C2}
+  C4: {signal: filtered, classifier: C0}
+  C4r: {signal: filtered, classifier: C4r}
+
+inputs: [waveform_rr, rr_only]                      # rr_only: đối chứng "chỉ RR tự động" (MLP như classify_config.rr)
+
+eval:
+  bootstrap_samples: 2000                           # theo bản ghi DS2, ghép cặp (cùng trọng số cho hai điều kiện)
+  bootstrap_seed: 2026
+  sensitivity_exclude_records: [232]
+  pairs:                                            # [A, B] -> hiệu B - A
+    - [C1, C4]
+    - [C2, C4r]
+    - [C2, C4]
+    - [C1, C2]
+    - [C4, C4r]
+  rpeak_pairs:                                      # tín hiệu: hiệu F1 phát hiện B - A
+    - [noisy, filtered]
+    - [clean, filtered]
+    - [clean, noisy]
+  table_snrs: [-5, 0, 5]
+  too_good_macro_f1: 0.95
+  too_good_f1_s: 0.9
+  annotation_results:                               # cách cũ (vị trí nhịp + RR từ annotation), chỉ để đặt cạnh nhau
+    C0: {path: results/task_aware_mpecgnet_ds4, key: NSV__C0}
+    C1: {path: results/task_aware_mpecgnet_ds4, key: NSV__C1}
+    C2: {path: results/ds1ds2_cnn_kaggle, key: NSV__waveform_rr}
+    C4: {path: results/task_aware_mpecgnet_ds4, key: NSV__C4}
+    C4r: {path: results/ds1ds2_cnn_filtered, key: NSV__waveform_rr}
+    C2/rr_only: {path: results/ds1ds2_cnn_kaggle, key: NSV__rr_only}
+
+paths:
+  results_dir: results/ds1ds2_autobeat
+  cache_dir: data/processed/ds1ds2_autobeat         # tín hiệu lọc float16 (~1,1 GB) + bảng đỉnh/nhịp
+  checkpoints_dir: checkpoints/ds1ds2_autobeat
+  log_dir: runs/ds1ds2_autobeat
+
+cache:
+  max_gb: 2.5                                       # dừng nếu cache_dir sắp vượt ngưỡng
+
+debug:                                              # đoạn LIÊN TIẾP đầu mỗi bản ghi (không rút ngẫu nhiên như ds1ds2_cnn)
+  records: {train: [106, 119], val: [207], test: [100, 232]}
+  segments_per_record: 60
+  max_epochs: 2
+  seeds: [0, 1]
+  realizations: 2
+  bootstrap_samples: 50
+  device: auto
+  suffix: _debug

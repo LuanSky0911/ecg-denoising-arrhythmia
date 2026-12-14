@@ -1,0 +1,74 @@
+# Thí nghiệm SƠ BỘ mở rộng: phân loại N/S trên toàn bộ đoạn Dataset I, k-fold theo bản ghi, 4 nhánh
+# (có/không lọc MP-ECGNet, có/không RR) và 2 baseline. KHÔNG phải C2/C5/RQ2 (không phải DS1/DS2).
+# Giả định 2 lớp N/S chưa được xác nhận. Chạy:
+#   python -m src.classification.quick_two_class --config configs/classify_quick_ns_ds1_full.yaml [--debug]
+
+experiment: quick_ns_ds1_full
+mode: records
+
+denoise_config: configs/denoise_mpecgnet_dataset1.yaml   # không bật tùy chọn mới (batch_first=True như r2)
+
+denoiser:
+  model: mp_ecgnet
+  protocol: independent
+  checkpoint: checkpoints/dataset1_mpecgnet/mp_ecgnet_independent_seed0.pt   # r2 (Kaggle mpecgnet-ds1-s0-r2)
+  expected_best_epoch: 85
+  expected_unseen_rmse: 0.0347        # 476 đoạn denoiser chưa thấy; tổ hợp nhiễu mới nên chỉ khớp gần đúng
+  unseen_rmse_tolerance: 0.002        # lệch hơn -> dừng
+  batch_size: 16
+  device: auto
+
+full:
+  snr: [-1, 3, 7]                     # mỗi đoạn x mỗi SNR một loại nhiễu ngẫu nhiên
+  noise_types: [bw, ma, em]
+  noise_seed: 2026
+  chunk_segments: 512                 # mỗi khối ghi một file cache
+
+beats:
+  classes: [N, S]                     # nhịp thuộc V/F/Q không được phân loại nhưng vẫn tính vào RR
+  before: 90
+  after: 110
+
+rr:
+  local_window: 10
+  mlp_hidden: 32                      # baseline chỉ RR
+
+folds:
+  n: 5                                # theo bản ghi; phân tầng theo số nhịp S
+  val_records: 2                      # lấy từ bản ghi train
+  min_val_s: 10                       # bản ghi val có S nên có ít nhất chừng này nhịp
+  seed: 2026
+
+model:
+  channels: [16, 32, 64, 64]
+  kernel_size: 7
+  dropout: 0.2
+
+train:
+  seeds: [0, 1, 2]
+  device: auto
+  batch_size: 256
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  max_epochs: 40
+  patience: 8                         # early stopping theo macro-F1 val
+
+eval:
+  bootstrap_samples: 2000             # theo bản ghi
+  bootstrap_seed: 2026
+  min_test_s_beats: 30                # dưới mức này báo không đáng tin
+  sensitivity_exclude_records: [209]  # bản ghi nhiều S nhất, xem kết quả khi bỏ ra
+  too_good_macro_f1: 0.95
+  too_good_f1_s: 0.9
+
+paths:
+  results_dir: results/quick_ns_ds1_full
+  cache_dir: data/processed/quick_ns_ds1_full
+
+debug:
+  max_segments: 60
+  device: cpu
+  max_epochs: 1
+  seeds: [0]
+  bootstrap_samples: 50
+  suffix: _debug

@@ -1,0 +1,99 @@
+# Thí nghiệm SƠ BỘ: phân loại N/S ở nhiễu rất nặng (dải SNR Dataset II), lọc bằng U-Net 1D Dataset II.
+# Cùng thiết kế với classify_quick_ns_ds1_full.yaml (15 bản ghi, 5 fold theo bản ghi, val 2 bản ghi, CNN,
+# RR từ annotation, 3 seed, bootstrap theo bản ghi); chỉ đổi SNR, nguồn nhiễu/dữ liệu (config Dataset II)
+# và bộ lọc. KHÔNG phải C2/C5/RQ2 (không phải DS1/DS2 inter-patient). Chạy:
+#   python -m src.classification.quick_two_class --config configs/classify_quick_ns_ds2_unet.yaml [--debug]
+
+experiment: quick_ns_ds2_unet
+mode: records
+
+# Dữ liệu, pool nhiễu NSTDB (bw/ma/em kênh 0, toàn bản ghi, như Dataset II) và phép chia đoạn mà U-Net đã dùng
+# (split_seed 42 -> data.split["test"] là các đoạn U-Net chưa thấy).
+denoise_config: configs/denoise_dataset2.yaml
+
+denoiser:
+  model: unet1d
+  label: unet1d                       # tên nhánh lọc trong kết quả (unet1d, unet1d_rr)
+  protocol: independent               # đầu vào = min-max theo chính tín hiệu nhiễu, như lúc huấn luyện
+  checkpoint: checkpoints/dataset2_baselines/unet1d_independent_seed0.pt
+  expected_best_epoch: 106
+  # Mong đợi: trung bình cột "all" của results/dataset2_baselines/metrics.csv (rmse_norm, unet1d) tại -10/-7/-4/-1 dB
+  # = (0.0556 + 0.0465 + 0.0418 + 0.0387) / 4. Ở đây mỗi (đoạn, SNR) chỉ một loại nhiễu ngẫu nhiên và vị trí nhiễu
+  # khác tập test cố định, nên chỉ khớp gần đúng.
+  expected_unseen_rmse: 0.0457
+  unseen_rmse_tolerance: 0.003        # lệch hơn -> dừng
+  batch_size: 64                      # U-Net không phụ thuộc batch
+  device: auto
+
+full:
+  snr: [-10, -7, -4, -1]              # lưới gọn trong dải Dataset II (-10..-1); trung bình -5.5 dB như cả dải
+  noise_types: [bw, ma, em]           # mỗi đoạn x mỗi SNR một loại nhiễu ngẫu nhiên (như quick_ns_ds1_full)
+  noise_seed: 2026
+  chunk_segments: 512
+
+beats:
+  classes: [N, S]
+  before: 90
+  after: 110
+
+rr:
+  local_window: 10
+  mlp_hidden: 32
+
+folds:
+  n: 5
+  val_records: 2
+  min_val_s: 10
+  seed: 2026
+
+model:
+  channels: [16, 32, 64, 64]
+  kernel_size: 7
+  dropout: 0.2
+
+train:
+  seeds: [0, 1, 2]
+  device: auto
+  batch_size: 256
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  max_epochs: 40
+  patience: 8
+
+eval:
+  bootstrap_samples: 2000
+  bootstrap_seed: 2026
+  bootstrap_by_snr: true              # thêm hiệu lọc - không lọc theo từng SNR
+  min_test_s_beats: 30
+  sensitivity_exclude_records: [209]
+  too_good_macro_f1: 0.95
+  too_good_f1_s: 0.9
+
+report:
+  title: "Thí nghiệm sơ bộ N/S ở nhiễu rất nặng (SNR -10..-1 dB), lọc U-Net 1D Dataset II, k-fold theo bản ghi"
+  checkpoint_note: " (U-Net 1D Dataset II, seed 0, best epoch 106, giao thức independent)"
+  unseen_always: true                 # luôn in bảng riêng các đoạn U-Net chưa thấy (dưới ngưỡng S thì ghi không kết luận)
+  limitations:
+    - "Đây là thí nghiệm sơ bộ, không phải C2/C5 và không phải kết quả RQ2."
+    - "RÒ RỈ BỘ LỌC: U-Net 1D Dataset II đã học từ khoảng 95 % số đoạn của chính 15 bản ghi này (90.25 % train, 4.75 % val cho early stopping; chia ngẫu nhiên theo đoạn), kể cả các đoạn nằm ở test của CNN, nên nhánh lọc thuận lợi hơn thực tế."
+    - "Chỉ 15 bản ghi Dataset I/II; không phải inter-patient DS1/DS2."
+    - "S tập trung ở rất ít bản ghi (209 chiếm phần lớn), nên kết quả gộp phụ thuộc mạnh vào các bản ghi đó."
+    - "RR tính từ annotation nên không chịu ảnh hưởng của nhiễu, và vị trí nhịp được giả định biết đúng (ở -10 dB điều này rất lạc quan)."
+    - "Average RR tính trên toàn bản ghi, gồm cả các nhịp sau nhịp đang xét (không dùng nhãn)."
+    - "Nhiễu NSTDB không tách theo thời gian (như Dataset II): đoạn nhiễu có thể trùng giữa train/test của CNN và với lúc huấn luyện U-Net."
+    - "Lưới SNR chỉ 4 mức {-10, -7, -4, -1} dB, mỗi (đoạn, SNR) một loại nhiễu ngẫu nhiên; bốn bản nhiễu của một nhịp không độc lập."
+    - "Bản ghi val do quy tắc trung vị số S chọn (giống quick_ns_ds1_full), có fold val rất khó (202), nên early stopping ở các fold đó kém tin cậy."
+    - "Baseline chỉ RR không phụ thuộc nhiễu."
+    - "Độ lệch chuẩn giữa các seed chỉ phản ánh khởi tạo CNN với phép chia cố định. Bộ lọc 1 seed, có thể chưa hội tụ hẳn (best epoch 106/120)."
+
+paths:
+  results_dir: results/quick_ns_ds2_unet
+  cache_dir: data/processed/quick_ns_ds2_unet
+
+debug:
+  max_segments: 60
+  device: cpu
+  max_epochs: 1
+  seeds: [0]
+  bootstrap_samples: 50
+  suffix: _debug

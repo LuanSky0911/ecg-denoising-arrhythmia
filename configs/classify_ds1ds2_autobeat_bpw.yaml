@@ -1,0 +1,81 @@
+# C3r (baseline cổ điển, Pha 1 R-peak tự động): bandpass + wavelet thay MP-ECGNet, CNN (sóng + RR) HỌC LẠI trên DS1 đã lọc,
+# R-peak neurokit2 trên chính tín hiệu lọc. Như classify_ds1ds2_autobeat.yaml (không căn đỉnh), chỉ đổi bộ lọc.
+# Bộ lọc: classical_denoise('bandpass_wavelet') với mục `classical` của denoise_config Dataset IV (+ restore_dc), theo đoạn
+# 1024 mẫu, y hệt phương pháp bandpass_wavelet trong results/dataset4/metrics.csv. Không có tham số học; CNN chỉ thấy DS1.
+# C2, C4r nạp từ results/ds1ds2_autobeat (cùng nhiễu test noisy_test_combo) để ghép cặp; R-peak MP-ECGNet nạp từ cache cũ.
+#
+# Chạy: python -m src.classification.autobeat --config configs/classify_ds1ds2_autobeat_bpw.yaml --stage all [--debug]
+# Config ĐẦY ĐỦ (không base_config): _deep_merge gộp dict nên không bỏ được C0/C2/C4 khỏi train/test_conditions của bản gốc.
+
+experiment: ds1ds2_autobeat_bpw
+classify_config: configs/classify_ds1ds2_cnn.yaml   # beats, rr, model, train, noise_train, denoise_config
+task: NSV                                           # khóa trong classify_config.tasks
+
+denoiser:                                           # bandpass + wavelet (cổ điển, không học) thay MP-ECGNet
+  checkpoint: null
+  model: bandpass_wavelet                           # tên trong src.denoising.evaluate.CLASSICAL -> ClassicalFilter
+  sha256_prefix: null
+  infer_amp: null
+  device: cpu
+
+detector:                                           # như configs/rpeak_eval_heavy.yaml, nhưng trên tín hiệu LIÊN TỤC
+  clean_method: neurokit                            # nk.ecg_clean
+  peaks_method: neurokit                            # nk.ecg_peaks
+  pad_ms: 500                                       # đệm phản xạ 2 đầu bản ghi ('neurokit' bỏ đỉnh trong 0,3 s đầu)
+  pad_mode: reflect
+
+matching:
+  label_tolerance_ms: 150                           # ghép đỉnh - annotation nhịp để GÁN NHÃN (AAMI EC57)
+  rpeak_tolerance_ms: 50                            # ghép để đo Se/+P/F1 phát hiện R-peak (như rpeak_eval)
+  joint_band_ms: 100                                # vùng ±100 ms quanh mối nối hai đoạn 1024 mẫu (phân tích biên đoạn)
+
+beats:
+  cut_pad_mode: edge                                # đỉnh sát đầu/cuối bản ghi: đệm biên để cửa sổ nhịp luôn cắt được
+
+train_conditions:                                   # bộ phân loại -> loại tín hiệu DS1 (train và val)
+  C3r: filtered                                     # 'filtered' = bandpass + wavelet ở thí nghiệm này
+
+test_conditions:
+  C3r: {signal: filtered, classifier: C3r}
+
+inputs: [waveform_rr]
+
+eval:
+  bootstrap_samples: 2000                           # theo bản ghi DS2, ghép cặp (cùng trọng số cho hai điều kiện)
+  bootstrap_seed: 2026
+  sensitivity_exclude_records: [232]
+  pairs:                                            # [A, B] -> hiệu B - A
+    - [C2, C3r]
+    - [C3r, C4r]
+    - [C2, C4r]                                     # đối chứng: phải trùng số cũ trong results/ds1ds2_autobeat
+  rpeak_pairs:                                      # 'filtered' = bandpass + wavelet; 'mpecgnet' nạp từ stored_rpeak
+    - [noisy, filtered]
+    - [filtered, mpecgnet]
+    - [noisy, mpecgnet]
+  stored_results:                                   # điều kiện đã lưu, ghép cặp theo (seed, nhiễu, SNR, bản ghi)
+    - {results: results/ds1ds2_autobeat, conditions: [C2, C4r]}
+  stored_rpeak:                                     # tên -> thư mục BeatSet test_filtered_<combo>.npz (MP-ECGNet, cùng nhiễu test)
+    mpecgnet: data/processed/ds1ds2_autobeat/beats
+  table_snrs: [-5, 0, 5]
+  too_good_macro_f1: 0.95
+  too_good_f1_s: 0.9
+  annotation_results: {}
+
+paths:
+  results_dir: results/ds1ds2_autobeat_bpw
+  cache_dir: data/processed/ds1ds2_autobeat_bpw         # tín hiệu lọc float16 (~1,1 GB) + bảng đỉnh/nhịp
+  checkpoints_dir: checkpoints/ds1ds2_autobeat_bpw
+  log_dir: runs/ds1ds2_autobeat_bpw
+
+cache:
+  max_gb: 2.5                                       # dừng nếu cache_dir sắp vượt ngưỡng
+
+debug:                                              # đoạn LIÊN TIẾP đầu mỗi bản ghi (không rút ngẫu nhiên như ds1ds2_cnn)
+  records: {train: [106, 119], val: [207], test: [100, 232]}
+  segments_per_record: 60
+  max_epochs: 2
+  seeds: [0, 1]
+  realizations: 2
+  bootstrap_samples: 50
+  device: auto
+  suffix: _debug

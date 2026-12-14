@@ -1,0 +1,14 @@
+{
+  "condition": "C6",
+  "chosen_lambda": 1.0,
+  "consistency": {
+    "C1": {
+      "identical": false,
+      "frac_cells_identical": 0.8016098484848485
+    }
+  },
+  "warnings": [],
+  "notes": [
+    "Nạp ['C0', 'C1', 'C2', 'C4', 'C4r'] từ `results/ds1ds2_autobeat_c0diag/realign` (ghép cặp: cùng bản ghi, lưới nhiễu x SNR, nhiễu test)."
+  ]
+}
