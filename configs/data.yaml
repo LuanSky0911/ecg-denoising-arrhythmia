@@ -1,0 +1,19 @@
+# Đường dẫn và tham số dữ liệu dùng chung. Mọi script đọc từ đây, không hardcode.
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  results_dir: results
+  checkpoints_dir: checkpoints
+databases:
+  mitdb: mitdb      # MIT-BIH Arrhythmia, 48 bản ghi, 360 Hz
+  nstdb: nstdb      # MIT-BIH Noise Stress Test, nhiễu bw / ma / em
+fs: 360
+primary_lead: MLII
+noise:
+  types: [bw, ma, em]
+  temporal_train_frac: 0.7   # Dataset III/IV: 70% đầu train/val, 30% cuối test
+seed: 42
+download:
+  mirrors:                   # thử theo thứ tự cho từng file
+    - https://physionet-open.s3.amazonaws.com   # mirror AWS chính thức, nhanh
+    - https://physionet.org/files               # gốc, chậm từ VN; nstdb chỉ có ở đây

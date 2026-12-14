@@ -1,0 +1,18 @@
+# Danh sách bản ghi cố định cho mọi thí nghiệm. KHÔNG sửa sau khi đã có kết quả.
+
+# --- Dataset I / II (tái hiện bài báo GVHD) ---
+paper_records: [100, 103, 106, 109, 115, 116, 123, 202, 205, 209, 220, 223, 230, 231, 234]
+
+# --- Dataset III: 44 train / 4 test (GIẢ ĐỊNH, xem docs/paper_details.md Q1) ---
+dataset3_test: [111, 213, 222, 233]
+
+# --- Dataset IV: inter-patient theo de Chazal et al. (2004) ---
+paced: [102, 104, 107, 217]
+DS1: [101, 106, 108, 109, 112, 114, 115, 116, 118, 119, 122, 124,
+      201, 203, 205, 207, 208, 209, 215, 220, 223, 230]
+DS2: [100, 103, 105, 111, 113, 117, 121, 123, 200, 202, 210, 212,
+      213, 214, 219, 221, 222, 228, 231, 232, 233, 234]
+
+# Validation: 4 bản ghi tách từ DS1 theo bệnh nhân (chọn bằng
+# `python -m src.data.splits --select-val`). null = chưa chọn.
+DS1_val: [101, 205, 207, 223]
