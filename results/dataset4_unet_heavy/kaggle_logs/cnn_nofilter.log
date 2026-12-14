@@ -1,0 +1,70 @@
+ part class  annotated  outside_segments  edge_dropped  kept
+train     N      37847                46          7322 30479
+train     S        758                 1           137   620
+train     V       3034                 2           599  2433
+train     F        390                 0            74   316
+train     Q          6                 0             1     5
+  val     N       8019                 8          1549  6462
+  val     S        186                 4            36   146
+  val     V        754                 0           146   608
+  val     F         25                 0             2    23
+  val     Q          2                 0             2     0
+ test     N      44259                57          8656 35546
+ test     S       1837                 1           364  1472
+ test     V       3221                 3           623  2595
+ test     F        388                 0            68   320
+ test     Q          7                 0             2     5
+Nhiễu (từ `configs/denoise_unet_dataset4_heavy.yaml`): SNR train U[-20, -10], val U[-20, -10], test [-20.0, -17.0, -15.0, -13.0, -10.0] dB; loại nhiễu ['bw', 'ma', 'em', 'mix']. Nhánh `khong_loc`, digest bộ lọc `none`.
+Cache train_r0: 1 s
+Cache train_r1: 1 s
+Cache train_r2: 1 s
+Cache train_r3: 1 s
+Cache train_r4: 1 s
+Cache train_r5: 1 s
+Cache train_r6: 1 s
+Cache train_r7: 1 s
+Cache val: 0 s
+Cache /kaggle/working/ecg-thesis/data/processed/ds1ds2_cnn_unet_heavy/none_fc2cea90bd4c: 229 MB
+/kaggle/working/ecg-thesis/src/classification/ds1ds2_cnn.py:350: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  total += float(loss) * len(sel)
+NS/waveform/seed0: epoch tốt nhất 13/21, val macro-F1 0.4851, 15 s
+NS/waveform/seed1: epoch tốt nhất 2/10, val macro-F1 0.4799, 7 s
+NS/waveform/seed2: epoch tốt nhất 7/15, val macro-F1 0.4827, 10 s
+NS/waveform_rr/seed0: epoch tốt nhất 5/13, val macro-F1 0.8195, 9 s
+NS/waveform_rr/seed1: epoch tốt nhất 2/10, val macro-F1 0.8642, 7 s
+NS/waveform_rr/seed2: epoch tốt nhất 3/11, val macro-F1 0.8302, 8 s
+NS/rr_only/seed0: epoch tốt nhất 10/18, val macro-F1 0.8238, 3 s
+NS/rr_only/seed1: epoch tốt nhất 27/35, val macro-F1 0.8246, 6 s
+NS/rr_only/seed2: epoch tốt nhất 5/13, val macro-F1 0.8055, 2 s
+NSV/waveform/seed0: epoch tốt nhất 9/17, val macro-F1 0.3133, 12 s
+NSV/waveform/seed1: epoch tốt nhất 8/16, val macro-F1 0.3545, 12 s
+NSV/waveform/seed2: epoch tốt nhất 10/18, val macro-F1 0.3506, 13 s
+NSV/waveform_rr/seed0: epoch tốt nhất 11/19, val macro-F1 0.6746, 14 s
+NSV/waveform_rr/seed1: epoch tốt nhất 19/27, val macro-F1 0.6673, 20 s
+NSV/waveform_rr/seed2: epoch tốt nhất 10/18, val macro-F1 0.6683, 13 s
+NSV/rr_only/seed0: epoch tốt nhất 8/16, val macro-F1 0.6659, 3 s
+NSV/rr_only/seed1: epoch tốt nhất 2/10, val macro-F1 0.6757, 2 s
+NSV/rr_only/seed2: epoch tốt nhất 4/12, val macro-F1 0.6590, 2 s
+Test 1/20 (bw, -20 dB): 2 s
+Test 2/20 (bw, -17 dB): 4 s
+Test 3/20 (bw, -15 dB): 6 s
+Test 4/20 (bw, -13 dB): 8 s
+Test 5/20 (bw, -10 dB): 10 s
+Test 6/20 (ma, -20 dB): 12 s
+Test 7/20 (ma, -17 dB): 14 s
+Test 8/20 (ma, -15 dB): 16 s
+Test 9/20 (ma, -13 dB): 18 s
+Test 10/20 (ma, -10 dB): 21 s
+Test 11/20 (em, -20 dB): 23 s
+Test 12/20 (em, -17 dB): 25 s
+Test 13/20 (em, -15 dB): 27 s
+Test 14/20 (em, -13 dB): 29 s
+Test 15/20 (em, -10 dB): 31 s
+Test 16/20 (mix, -20 dB): 34 s
+Test 17/20 (mix, -17 dB): 37 s
+Test 18/20 (mix, -15 dB): 40 s
+Test 19/20 (mix, -13 dB): 44 s
+Test 20/20 (mix, -10 dB): 47 s
+{"dựng dữ liệu, bảng nhịp": 3.2, "sinh nhịp train/val": 7.3, "huấn luyện (tổng train_time_s của mọi mô hình, kể cả mô hình nạp lại)": 157.7, "đánh giá 20 tổ hợp DS2": 47.0, "metric, bootstrap, hình": 12.0}
+-> /kaggle/working/ecg-thesis/results/ds1ds2_cnn_unet_heavy

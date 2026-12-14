@@ -1,0 +1,2 @@
+model,normalization,seed,n_params,best_epoch,epochs_run,best_val_mse,train_time_s,device,completed
+unet1d,noisy_ref,0,1855249,174,189,0.021457904035367743,3195.043060064316,cuda,True

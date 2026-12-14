@@ -1,0 +1,2 @@
+model,normalization,seed,n_params,best_epoch,epochs_run,best_val_mse,train_time_s,device,completed,monitor,best_monitor,best_rmse_epoch,best_rmse_val_mse
+mp_ecgnet,noisy_ref,0,2263300,36,44,0.013553364369842358,39261.38931798935,cuda,True,complex,0.05345326186707155,42,0.011402643906004888

@@ -1,0 +1,185 @@
+Dữ liệu dataset1: 9510 đoạn | train=8582 | val=452 | test=476
+[fcn_dae] 80,223 tham số | chuẩn hóa=independent | thiết bị=cuda
+[fcn_dae] epoch   1 train=0.019914 val_mse=0.015906 (5.3s) *
+[fcn_dae] epoch   2 train=0.008823 val_mse=0.007001 (5.2s) *
+[fcn_dae] epoch   3 train=0.006829 val_mse=0.006469 (5.3s) *
+[fcn_dae] epoch   4 train=0.006304 val_mse=0.005727 (5.9s) *
+[fcn_dae] epoch   5 train=0.005672 val_mse=0.005988 (4.9s)
+[fcn_dae] epoch   6 train=0.005217 val_mse=0.004712 (4.9s) *
+[fcn_dae] epoch   7 train=0.004977 val_mse=0.005186 (4.9s)
+[fcn_dae] epoch   8 train=0.004877 val_mse=0.004399 (5.1s) *
+[fcn_dae] epoch   9 train=0.004607 val_mse=0.004760 (4.9s)
+[fcn_dae] epoch  10 train=0.004543 val_mse=0.003986 (4.9s) *
+[fcn_dae] epoch  11 train=0.004313 val_mse=0.004527 (5.0s)
+[fcn_dae] epoch  12 train=0.004285 val_mse=0.003902 (5.0s) *
+[fcn_dae] epoch  13 train=0.004140 val_mse=0.003685 (5.2s) *
+[fcn_dae] epoch  14 train=0.004109 val_mse=0.003835 (5.0s)
+[fcn_dae] epoch  15 train=0.004098 val_mse=0.004014 (4.9s)
+[fcn_dae] epoch  16 train=0.003992 val_mse=0.003614 (5.0s) *
+[fcn_dae] epoch  17 train=0.003770 val_mse=0.003671 (5.1s)
+[fcn_dae] epoch  18 train=0.003903 val_mse=0.003720 (5.0s)
+[fcn_dae] epoch  19 train=0.003656 val_mse=0.003486 (5.0s) *
+[fcn_dae] epoch  20 train=0.003720 val_mse=0.003448 (4.9s) *
+[fcn_dae] epoch  21 train=0.003689 val_mse=0.003306 (4.9s) *
+[fcn_dae] epoch  22 train=0.003745 val_mse=0.003316 (5.0s)
+[fcn_dae] epoch  23 train=0.003577 val_mse=0.003361 (4.9s)
+[fcn_dae] epoch  24 train=0.003536 val_mse=0.003536 (4.9s)
+[fcn_dae] epoch  25 train=0.003600 val_mse=0.003703 (4.9s)
+[fcn_dae] epoch  26 train=0.003439 val_mse=0.003495 (4.9s)
+[fcn_dae] epoch  27 train=0.003499 val_mse=0.003243 (4.9s) *
+[fcn_dae] epoch  28 train=0.003611 val_mse=0.003940 (4.9s)
+[fcn_dae] epoch  29 train=0.003419 val_mse=0.003137 (4.9s) *
+[fcn_dae] epoch  30 train=0.003532 val_mse=0.003419 (4.9s)
+[fcn_dae] epoch  31 train=0.003465 val_mse=0.004152 (4.9s)
+[fcn_dae] epoch  32 train=0.003422 val_mse=0.003130 (5.0s) *
+[fcn_dae] epoch  33 train=0.003349 val_mse=0.003111 (5.0s) *
+[fcn_dae] epoch  34 train=0.003344 val_mse=0.003130 (5.0s)
+[fcn_dae] epoch  35 train=0.003375 val_mse=0.003222 (4.9s)
+[fcn_dae] epoch  36 train=0.003290 val_mse=0.003076 (5.0s) *
+[fcn_dae] epoch  37 train=0.003316 val_mse=0.003351 (4.9s)
+[fcn_dae] epoch  38 train=0.003259 val_mse=0.003348 (5.0s)
+[fcn_dae] epoch  39 train=0.003387 val_mse=0.003015 (5.0s) *
+[fcn_dae] epoch  40 train=0.003290 val_mse=0.002965 (4.9s) *
+[fcn_dae] epoch  41 train=0.003292 val_mse=0.003020 (4.9s)
+[fcn_dae] epoch  42 train=0.003234 val_mse=0.003112 (4.8s)
+[fcn_dae] epoch  43 train=0.003257 val_mse=0.002997 (5.0s)
+[fcn_dae] epoch  44 train=0.003168 val_mse=0.003039 (5.1s)
+[fcn_dae] epoch  45 train=0.003268 val_mse=0.003605 (4.9s)
+[fcn_dae] epoch  46 train=0.003275 val_mse=0.002902 (4.8s) *
+[fcn_dae] epoch  47 train=0.003190 val_mse=0.002974 (4.4s)
+[fcn_dae] epoch  48 train=0.003192 val_mse=0.003165 (4.5s)
+[fcn_dae] epoch  49 train=0.003190 val_mse=0.003107 (4.6s)
+[fcn_dae] epoch  50 train=0.003078 val_mse=0.003022 (4.6s)
+[fcn_dae] epoch  51 train=0.003106 val_mse=0.003072 (4.7s)
+[fcn_dae] epoch  52 train=0.003116 val_mse=0.003096 (4.7s)
+[fcn_dae] epoch  53 train=0.003194 val_mse=0.003108 (5.4s)
+[fcn_dae] epoch  54 train=0.003021 val_mse=0.003025 (5.6s)
+[fcn_dae] epoch  55 train=0.003154 val_mse=0.003129 (5.4s)
+[fcn_dae] epoch  56 train=0.003104 val_mse=0.002923 (5.4s)
+[fcn_dae] epoch  57 train=0.003146 val_mse=0.002863 (5.3s) *
+[fcn_dae] epoch  58 train=0.003097 val_mse=0.002955 (5.3s)
+[fcn_dae] epoch  59 train=0.003139 val_mse=0.002865 (5.3s)
+[fcn_dae] epoch  60 train=0.002999 val_mse=0.002915 (5.0s)
+[fcn_dae] epoch  61 train=0.003030 val_mse=0.002845 (5.1s) *
+[fcn_dae] epoch  62 train=0.003024 val_mse=0.003026 (5.1s)
+[fcn_dae] epoch  63 train=0.003141 val_mse=0.003017 (5.0s)
+[fcn_dae] epoch  64 train=0.003117 val_mse=0.002812 (5.1s) *
+[fcn_dae] epoch  65 train=0.003192 val_mse=0.002892 (5.0s)
+[fcn_dae] epoch  66 train=0.002966 val_mse=0.002958 (5.1s)
+[fcn_dae] epoch  67 train=0.003113 val_mse=0.002824 (5.0s)
+[fcn_dae] epoch  68 train=0.003100 val_mse=0.002901 (5.0s)
+[fcn_dae] epoch  69 train=0.002920 val_mse=0.003059 (5.0s)
+[fcn_dae] epoch  70 train=0.002971 val_mse=0.003125 (5.0s)
+[fcn_dae] epoch  71 train=0.003018 val_mse=0.002891 (5.0s)
+[fcn_dae] epoch  72 train=0.002941 val_mse=0.002784 (5.0s) *
+[fcn_dae] epoch  73 train=0.002913 val_mse=0.002734 (5.0s) *
+[fcn_dae] epoch  74 train=0.002952 val_mse=0.003078 (5.0s)
+[fcn_dae] epoch  75 train=0.003052 val_mse=0.002784 (5.0s)
+[fcn_dae] epoch  76 train=0.002805 val_mse=0.003154 (5.1s)
+[fcn_dae] epoch  77 train=0.002991 val_mse=0.002973 (5.2s)
+[fcn_dae] epoch  78 train=0.002985 val_mse=0.002958 (5.0s)
+[fcn_dae] epoch  79 train=0.002885 val_mse=0.003133 (5.0s)
+[fcn_dae] epoch  80 train=0.002989 val_mse=0.002858 (5.1s)
+[fcn_dae] epoch  81 train=0.002987 val_mse=0.002835 (5.0s)
+[fcn_dae] epoch  82 train=0.003028 val_mse=0.002892 (5.0s)
+[fcn_dae] epoch  83 train=0.002917 val_mse=0.002856 (5.1s)
+[fcn_dae] epoch  84 train=0.002946 val_mse=0.002920 (5.3s)
+[fcn_dae] epoch  85 train=0.002940 val_mse=0.002849 (5.0s)
+[fcn_dae] epoch  86 train=0.003022 val_mse=0.002989 (5.1s)
+[fcn_dae] epoch  87 train=0.002997 val_mse=0.002934 (5.3s)
+[fcn_dae] epoch  88 train=0.002907 val_mse=0.002900 (5.4s)
+[fcn_dae] early stopping tại epoch 88 (tốt nhất: 73)
+[fcn_dae] xong: best epoch 73, val RMSE 0.0523, 7.4 phút -> D:\Khoa_Luan\ecg-thesis\checkpoints\dataset1_baselines\fcn_dae_independent_seed0.pt
+[unet1d] 1,855,249 tham số | chuẩn hóa=independent | thiết bị=cuda
+[unet1d] epoch   1 train=0.010177 val_mse=0.005301 (10.2s) *
+[unet1d] epoch   2 train=0.005062 val_mse=0.004657 (10.4s) *
+[unet1d] epoch   3 train=0.004464 val_mse=0.004305 (10.3s) *
+[unet1d] epoch   4 train=0.004062 val_mse=0.006957 (11.8s)
+[unet1d] epoch   5 train=0.003789 val_mse=0.004813 (10.0s)
+[unet1d] epoch   6 train=0.003564 val_mse=0.003454 (10.5s) *
+[unet1d] epoch   7 train=0.003443 val_mse=0.003400 (10.3s) *
+[unet1d] epoch   8 train=0.003447 val_mse=0.003196 (10.2s) *
+[unet1d] epoch   9 train=0.003247 val_mse=0.003346 (10.3s)
+[unet1d] epoch  10 train=0.003184 val_mse=0.003065 (10.0s) *
+[unet1d] epoch  11 train=0.003052 val_mse=0.003181 (10.0s)
+[unet1d] epoch  12 train=0.003057 val_mse=0.003764 (10.0s)
+[unet1d] epoch  13 train=0.002976 val_mse=0.003117 (10.0s)
+[unet1d] epoch  14 train=0.002940 val_mse=0.002963 (10.0s) *
+[unet1d] epoch  15 train=0.002835 val_mse=0.003239 (10.0s)
+[unet1d] epoch  16 train=0.002830 val_mse=0.002899 (10.1s) *
+[unet1d] epoch  17 train=0.002718 val_mse=0.003075 (10.0s)
+[unet1d] epoch  18 train=0.002803 val_mse=0.002875 (10.0s) *
+[unet1d] epoch  19 train=0.002637 val_mse=0.002797 (10.0s) *
+[unet1d] epoch  20 train=0.002655 val_mse=0.002847 (10.1s)
+[unet1d] epoch  21 train=0.002595 val_mse=0.002715 (10.0s) *
+[unet1d] epoch  22 train=0.002670 val_mse=0.002724 (10.0s)
+[unet1d] epoch  23 train=0.002554 val_mse=0.002718 (10.0s)
+[unet1d] epoch  24 train=0.002511 val_mse=0.002580 (10.1s) *
+[unet1d] epoch  25 train=0.002480 val_mse=0.002858 (10.0s)
+[unet1d] epoch  26 train=0.002494 val_mse=0.002666 (10.0s)
+[unet1d] epoch  27 train=0.002444 val_mse=0.002590 (10.0s)
+[unet1d] epoch  28 train=0.002447 val_mse=0.002942 (10.0s)
+[unet1d] epoch  29 train=0.002455 val_mse=0.002686 (10.1s)
+[unet1d] epoch  30 train=0.002438 val_mse=0.002607 (10.0s)
+[unet1d] epoch  31 train=0.002365 val_mse=0.002648 (10.0s)
+[unet1d] epoch  32 train=0.002391 val_mse=0.002470 (10.2s) *
+[unet1d] epoch  33 train=0.002240 val_mse=0.002475 (10.0s)
+[unet1d] epoch  34 train=0.002300 val_mse=0.002497 (10.0s)
+[unet1d] epoch  35 train=0.002272 val_mse=0.002615 (10.0s)
+[unet1d] epoch  36 train=0.002244 val_mse=0.002513 (10.0s)
+[unet1d] epoch  37 train=0.002232 val_mse=0.002574 (10.0s)
+[unet1d] epoch  38 train=0.002257 val_mse=0.002463 (10.0s) *
+[unet1d] epoch  39 train=0.002224 val_mse=0.002470 (10.0s)
+[unet1d] epoch  40 train=0.002238 val_mse=0.002479 (10.0s)
+[unet1d] epoch  41 train=0.002207 val_mse=0.002353 (10.0s) *
+[unet1d] epoch  42 train=0.002217 val_mse=0.002515 (10.0s)
+[unet1d] epoch  43 train=0.002154 val_mse=0.002450 (10.0s)
+[unet1d] epoch  44 train=0.002177 val_mse=0.002501 (10.0s)
+[unet1d] epoch  45 train=0.002182 val_mse=0.002390 (10.1s)
+[unet1d] epoch  46 train=0.002137 val_mse=0.002503 (10.0s)
+[unet1d] epoch  47 train=0.002174 val_mse=0.002445 (10.1s)
+[unet1d] epoch  48 train=0.002169 val_mse=0.002519 (10.0s)
+[unet1d] epoch  49 train=0.002073 val_mse=0.002507 (10.0s)
+[unet1d] epoch  50 train=0.002112 val_mse=0.002439 (10.0s)
+[unet1d] epoch  51 train=0.002035 val_mse=0.002491 (10.0s)
+[unet1d] epoch  52 train=0.002102 val_mse=0.002601 (10.0s)
+[unet1d] epoch  53 train=0.002111 val_mse=0.002425 (10.0s)
+[unet1d] epoch  54 train=0.002007 val_mse=0.002355 (10.0s)
+[unet1d] epoch  55 train=0.002071 val_mse=0.002358 (10.0s)
+[unet1d] epoch  56 train=0.002096 val_mse=0.002316 (10.0s) *
+[unet1d] epoch  57 train=0.001998 val_mse=0.002357 (10.0s)
+[unet1d] epoch  58 train=0.002041 val_mse=0.002449 (10.0s)
+[unet1d] epoch  59 train=0.002003 val_mse=0.002263 (10.0s) *
+[unet1d] epoch  60 train=0.001976 val_mse=0.002383 (10.0s)
+[unet1d] epoch  61 train=0.001945 val_mse=0.002427 (10.0s)
+[unet1d] epoch  62 train=0.001988 val_mse=0.002378 (10.1s)
+[unet1d] epoch  63 train=0.001991 val_mse=0.002443 (10.0s)
+[unet1d] epoch  64 train=0.001958 val_mse=0.002291 (10.0s)
+[unet1d] epoch  65 train=0.002010 val_mse=0.002349 (10.0s)
+[unet1d] epoch  66 train=0.001921 val_mse=0.002387 (10.0s)
+[unet1d] epoch  67 train=0.001992 val_mse=0.002293 (10.0s)
+[unet1d] epoch  68 train=0.001933 val_mse=0.002253 (10.0s) *
+[unet1d] epoch  69 train=0.001918 val_mse=0.002283 (10.0s)
+[unet1d] epoch  70 train=0.001946 val_mse=0.002370 (10.0s)
+[unet1d] epoch  71 train=0.001882 val_mse=0.002310 (10.0s)
+[unet1d] epoch  72 train=0.001912 val_mse=0.002200 (10.0s) *
+[unet1d] epoch  73 train=0.001891 val_mse=0.002211 (10.0s)
+[unet1d] epoch  74 train=0.001898 val_mse=0.002304 (10.0s)
+[unet1d] epoch  75 train=0.001979 val_mse=0.002256 (10.0s)
+[unet1d] epoch  76 train=0.001803 val_mse=0.002357 (10.0s)
+[unet1d] epoch  77 train=0.001880 val_mse=0.002360 (10.0s)
+[unet1d] epoch  78 train=0.001931 val_mse=0.002246 (10.0s)
+[unet1d] epoch  79 train=0.001854 val_mse=0.002316 (10.0s)
+[unet1d] epoch  80 train=0.001872 val_mse=0.002284 (10.0s)
+[unet1d] epoch  81 train=0.001878 val_mse=0.002327 (10.0s)
+[unet1d] epoch  82 train=0.001830 val_mse=0.002335 (10.0s)
+[unet1d] epoch  83 train=0.001849 val_mse=0.002313 (10.0s)
+[unet1d] epoch  84 train=0.001784 val_mse=0.002342 (10.0s)
+[unet1d] epoch  85 train=0.001863 val_mse=0.002231 (10.2s)
+[unet1d] epoch  86 train=0.001815 val_mse=0.002335 (10.1s)
+[unet1d] epoch  87 train=0.001867 val_mse=0.002268 (10.2s)
+[unet1d] early stopping tại epoch 87 (tốt nhất: 72)
+[unet1d] xong: best epoch 72, val RMSE 0.0469, 14.6 phút -> D:\Khoa_Luan\ecg-thesis\checkpoints\dataset1_baselines\unet1d_independent_seed0.pt
+  model normalization  seed  n_params  best_epoch  epochs_run  best_val_mse  train_time_s device
+fcn_dae   independent     0     80223          73          88      0.002734    442.466508   cuda
+ unet1d   independent     0   1855249          72          87      0.002200    876.543756   cuda

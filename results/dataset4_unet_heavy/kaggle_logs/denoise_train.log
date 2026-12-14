@@ -1,0 +1,196 @@
+Dữ liệu dataset4_heavy: 27896 đoạn | train=11412 | val=2536 | test=13948
+[unet1d] 1,855,249 tham số | chuẩn hóa=noisy_ref | thiết bị=cuda
+[unet1d] không thấy /kaggle/working/ecg-thesis/checkpoints/dataset4_unet_heavy/unet1d_noisy_ref_seed0_last.pt, huấn luyện từ đầu.
+[unet1d] epoch   1 train=0.063863 val_mse=0.058475 (21.4s, 714 bước, 26 ms/bước, val 1.6s, VRAM đỉnh 434 MiB) *
+[unet1d] epoch   2 train=0.054414 val_mse=0.056297 (16.1s, 714 bước, 19 ms/bước, val 1.6s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch   3 train=0.055401 val_mse=0.053594 (16.2s, 714 bước, 19 ms/bước, val 1.6s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch   4 train=0.055065 val_mse=0.105352 (16.4s, 714 bước, 19 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch   5 train=0.056143 val_mse=0.053400 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch   6 train=0.055150 val_mse=0.053277 (17.2s, 714 bước, 20 ms/bước, val 1.8s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch   7 train=0.052220 val_mse=0.050747 (17.0s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch   8 train=0.051231 val_mse=0.053021 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch   9 train=0.051912 val_mse=0.050038 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  10 train=0.047862 val_mse=0.047662 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  11 train=0.048135 val_mse=0.046566 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  12 train=0.047625 val_mse=0.045339 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  13 train=0.049197 val_mse=0.049179 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  14 train=0.046414 val_mse=0.045035 (16.7s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  15 train=0.045282 val_mse=0.044830 (16.7s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  16 train=0.044645 val_mse=0.044940 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  17 train=0.045796 val_mse=0.049568 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  18 train=0.045996 val_mse=0.045468 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  19 train=0.043282 val_mse=0.042618 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  20 train=0.044144 val_mse=0.041872 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  21 train=0.044074 val_mse=0.042665 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  22 train=0.044305 val_mse=0.040565 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  23 train=0.041679 val_mse=0.040890 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  24 train=0.044706 val_mse=0.044817 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  25 train=0.041750 val_mse=0.042219 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  26 train=0.044554 val_mse=0.040207 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  27 train=0.041573 val_mse=0.043449 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  28 train=0.040948 val_mse=0.039646 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  29 train=0.041638 val_mse=0.040153 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  30 train=0.040914 val_mse=0.045653 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  31 train=0.039471 val_mse=0.040035 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  32 train=0.041048 val_mse=0.041408 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  33 train=0.039608 val_mse=0.038425 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  34 train=0.040020 val_mse=0.040449 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  35 train=0.039233 val_mse=0.038635 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  36 train=0.039651 val_mse=0.036656 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  37 train=0.037445 val_mse=0.037332 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  38 train=0.038398 val_mse=0.036930 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  39 train=0.038423 val_mse=0.036097 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  40 train=0.036225 val_mse=0.039052 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  41 train=0.037988 val_mse=0.035925 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  42 train=0.036852 val_mse=0.037034 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  43 train=0.035552 val_mse=0.044406 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  44 train=0.036262 val_mse=0.036972 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  45 train=0.036502 val_mse=0.042462 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  46 train=0.035429 val_mse=0.034718 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  47 train=0.036365 val_mse=0.035870 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  48 train=0.034000 val_mse=0.037596 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  49 train=0.037518 val_mse=0.036862 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  50 train=0.035162 val_mse=0.034607 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  51 train=0.034649 val_mse=0.037894 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  52 train=0.033968 val_mse=0.038873 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  53 train=0.035164 val_mse=0.038864 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  54 train=0.035890 val_mse=0.035815 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  55 train=0.033209 val_mse=0.035698 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  56 train=0.032934 val_mse=0.036025 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  57 train=0.033498 val_mse=0.032900 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  58 train=0.032789 val_mse=0.035726 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  59 train=0.034272 val_mse=0.033772 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  60 train=0.033188 val_mse=0.033932 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  61 train=0.032062 val_mse=0.034471 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  62 train=0.031986 val_mse=0.035950 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  63 train=0.030658 val_mse=0.033132 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  64 train=0.030071 val_mse=0.034655 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  65 train=0.030746 val_mse=0.032628 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  66 train=0.031592 val_mse=0.032728 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  67 train=0.032425 val_mse=0.035798 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  68 train=0.030811 val_mse=0.034968 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  69 train=0.030174 val_mse=0.031378 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  70 train=0.030931 val_mse=0.032262 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  71 train=0.029126 val_mse=0.033618 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  72 train=0.029486 val_mse=0.031079 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  73 train=0.029765 val_mse=0.033233 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  74 train=0.030117 val_mse=0.029789 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  75 train=0.029590 val_mse=0.031744 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  76 train=0.028717 val_mse=0.029926 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  77 train=0.028930 val_mse=0.031263 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  78 train=0.027893 val_mse=0.029384 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  79 train=0.027124 val_mse=0.029001 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  80 train=0.027941 val_mse=0.029721 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  81 train=0.027339 val_mse=0.030115 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  82 train=0.030480 val_mse=0.031331 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  83 train=0.026699 val_mse=0.031146 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  84 train=0.026983 val_mse=0.032325 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  85 train=0.026889 val_mse=0.033582 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  86 train=0.028287 val_mse=0.034782 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  87 train=0.027052 val_mse=0.028479 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  88 train=0.027242 val_mse=0.033285 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  89 train=0.026056 val_mse=0.033301 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  90 train=0.030829 val_mse=0.031828 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  91 train=0.024742 val_mse=0.029549 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  92 train=0.026010 val_mse=0.030601 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  93 train=0.025301 val_mse=0.029109 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  94 train=0.026816 val_mse=0.032323 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  95 train=0.024479 val_mse=0.029584 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  96 train=0.024948 val_mse=0.031738 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  97 train=0.025483 val_mse=0.028386 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch  98 train=0.025494 val_mse=0.035848 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch  99 train=0.024323 val_mse=0.030573 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 100 train=0.023901 val_mse=0.030477 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 101 train=0.024560 val_mse=0.028195 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch 102 train=0.023530 val_mse=0.028885 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 103 train=0.024165 val_mse=0.027257 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch 104 train=0.024141 val_mse=0.031086 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 105 train=0.024786 val_mse=0.026672 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch 106 train=0.024270 val_mse=0.026466 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch 107 train=0.023165 val_mse=0.027038 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 108 train=0.024277 val_mse=0.030610 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 109 train=0.024487 val_mse=0.025413 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch 110 train=0.023749 val_mse=0.027503 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 111 train=0.023235 val_mse=0.030085 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 112 train=0.025474 val_mse=0.028776 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 113 train=0.022080 val_mse=0.027788 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 114 train=0.023074 val_mse=0.029685 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 115 train=0.021428 val_mse=0.033349 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 116 train=0.022819 val_mse=0.032694 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 117 train=0.021791 val_mse=0.027191 (16.7s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 118 train=0.023091 val_mse=0.027523 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 119 train=0.022747 val_mse=0.024997 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch 120 train=0.021502 val_mse=0.027861 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 121 train=0.021734 val_mse=0.027636 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 122 train=0.020829 val_mse=0.027197 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 123 train=0.021339 val_mse=0.025854 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 124 train=0.022017 val_mse=0.028675 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 125 train=0.021360 val_mse=0.028752 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 126 train=0.021120 val_mse=0.029556 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 127 train=0.020271 val_mse=0.028321 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 128 train=0.022222 val_mse=0.027888 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 129 train=0.021236 val_mse=0.024673 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch 130 train=0.020963 val_mse=0.023939 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch 131 train=0.021111 val_mse=0.024472 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 132 train=0.021214 val_mse=0.026640 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 133 train=0.020671 val_mse=0.030281 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 134 train=0.020482 val_mse=0.026215 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 135 train=0.021146 val_mse=0.028649 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 136 train=0.021299 val_mse=0.025222 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 137 train=0.020487 val_mse=0.024669 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 138 train=0.019825 val_mse=0.023806 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch 139 train=0.019281 val_mse=0.025538 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 140 train=0.020265 val_mse=0.028515 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 141 train=0.018884 val_mse=0.023056 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch 142 train=0.020540 val_mse=0.027332 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 143 train=0.020150 val_mse=0.025008 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 144 train=0.018237 val_mse=0.024060 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 145 train=0.019269 val_mse=0.030421 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 146 train=0.019352 val_mse=0.025796 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 147 train=0.019847 val_mse=0.025055 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 148 train=0.018969 val_mse=0.027299 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 149 train=0.018444 val_mse=0.024012 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 150 train=0.020730 val_mse=0.025615 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 151 train=0.018670 val_mse=0.021818 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch 152 train=0.019317 val_mse=0.025312 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 153 train=0.018735 val_mse=0.024383 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 154 train=0.018795 val_mse=0.034006 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 155 train=0.017832 val_mse=0.023309 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 156 train=0.018127 val_mse=0.030265 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 157 train=0.017920 val_mse=0.027615 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 158 train=0.018142 val_mse=0.022692 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 159 train=0.017767 val_mse=0.024961 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 160 train=0.018899 val_mse=0.028277 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 161 train=0.018194 val_mse=0.021482 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch 162 train=0.017829 val_mse=0.024015 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 163 train=0.019649 val_mse=0.024399 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 164 train=0.017495 val_mse=0.022231 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 165 train=0.019339 val_mse=0.027883 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 166 train=0.016938 val_mse=0.022713 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 167 train=0.018374 val_mse=0.026120 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 168 train=0.017538 val_mse=0.031519 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 169 train=0.017114 val_mse=0.024389 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 170 train=0.017143 val_mse=0.027015 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 171 train=0.017634 val_mse=0.025174 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 172 train=0.017450 val_mse=0.022417 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 173 train=0.016913 val_mse=0.022819 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 174 train=0.017521 val_mse=0.021458 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB) *
+[unet1d] epoch 175 train=0.016627 val_mse=0.027549 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 176 train=0.017271 val_mse=0.024595 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 177 train=0.018411 val_mse=0.023141 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 178 train=0.017777 val_mse=0.027209 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 179 train=0.017510 val_mse=0.022464 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 180 train=0.017313 val_mse=0.023764 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 181 train=0.016709 val_mse=0.025907 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 182 train=0.016481 val_mse=0.022229 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 183 train=0.017506 val_mse=0.024685 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 184 train=0.017119 val_mse=0.024727 (16.9s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 185 train=0.016252 val_mse=0.024809 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 186 train=0.017139 val_mse=0.025788 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 187 train=0.017909 val_mse=0.023351 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 188 train=0.017407 val_mse=0.023711 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] epoch 189 train=0.016374 val_mse=0.024993 (16.8s, 714 bước, 20 ms/bước, val 1.7s, VRAM đỉnh 442 MiB)
+[unet1d] early stopping tại epoch 189 (tốt nhất: 174)
+[unet1d] xong: best epoch 174, val RMSE 0.1465, 53.3 phút -> /kaggle/working/ecg-thesis/checkpoints/dataset4_unet_heavy/unet1d_noisy_ref_seed0.pt
+ model normalization  seed  n_params  best_epoch  epochs_run  best_val_mse  train_time_s device  completed
+unet1d     noisy_ref     0   1855249         174         189      0.021458    3195.04306   cuda       True

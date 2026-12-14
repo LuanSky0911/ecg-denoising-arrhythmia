@@ -1,0 +1,90 @@
+ part class  annotated  outside_segments  edge_dropped  kept
+train     N      37847                46          7322 30479
+train     S        758                 1           137   620
+train     V       3034                 2           599  2433
+train     F        390                 0            74   316
+train     Q          6                 0             1     5
+  val     N       8019                 8          1549  6462
+  val     S        186                 4            36   146
+  val     V        754                 0           146   608
+  val     F         25                 0             2    23
+  val     Q          2                 0             2     0
+ test     N      44259                57          8656 35546
+ test     S       1837                 1           364  1472
+ test     V       3221                 3           623  2595
+ test     F        388                 0            68   320
+ test     Q          7                 0             2     5
+Nhiễu (từ `configs/denoise_unet_dataset4_heavy.yaml`): SNR train U[-20, -10], val U[-20, -10], test [-20.0, -17.0, -15.0, -13.0, -10.0] dB; loại nhiễu ['bw', 'ma', 'em', 'mix']. Nhánh `unet1d`, digest bộ lọc `1b365e476ce4`.
+Cache train_r0: 3 s
+Cache train_r1: 3 s
+Cache train_r2: 3 s
+Cache train_r3: 3 s
+Cache train_r4: 3 s
+Cache train_r5: 3 s
+Cache train_r6: 3 s
+Cache train_r7: 3 s
+Cache val: 2 s
+Cache /kaggle/working/ecg-thesis/data/processed/ds1ds2_cnn_unet_heavy/1b365e476ce4_56d8ded5731f: 229 MB
+/kaggle/working/ecg-thesis/src/classification/ds1ds2_cnn.py:350: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  total += float(loss) * len(sel)
+NS/waveform/seed0: epoch tốt nhất 10/18, val macro-F1 0.4802, 13 s
+NS/waveform/seed1: epoch tốt nhất 1/9, val macro-F1 0.4841, 6 s
+NS/waveform/seed2: epoch tốt nhất 2/10, val macro-F1 0.4671, 7 s
+NS/waveform_rr/seed0: epoch tốt nhất 5/13, val macro-F1 0.8287, 9 s
+NS/waveform_rr/seed1: epoch tốt nhất 8/16, val macro-F1 0.8171, 11 s
+NS/waveform_rr/seed2: epoch tốt nhất 4/12, val macro-F1 0.8157, 8 s
+NS/rr_only/seed0: epoch tốt nhất 10/18, val macro-F1 0.8238, 3 s
+NS/rr_only/seed1: epoch tốt nhất 27/35, val macro-F1 0.8246, 7 s
+NS/rr_only/seed2: epoch tốt nhất 5/13, val macro-F1 0.8055, 2 s
+NSV/waveform/seed0: epoch tốt nhất 5/13, val macro-F1 0.3244, 9 s
+NSV/waveform/seed1: epoch tốt nhất 1/9, val macro-F1 0.2824, 7 s
+NSV/waveform/seed2: epoch tốt nhất 17/25, val macro-F1 0.3060, 18 s
+NSV/waveform_rr/seed0: epoch tốt nhất 9/17, val macro-F1 0.6901, 13 s
+NSV/waveform_rr/seed1: epoch tốt nhất 5/13, val macro-F1 0.7122, 10 s
+NSV/waveform_rr/seed2: epoch tốt nhất 6/14, val macro-F1 0.6727, 10 s
+NSV/rr_only/seed0: epoch tốt nhất 8/16, val macro-F1 0.6659, 3 s
+NSV/rr_only/seed1: epoch tốt nhất 2/10, val macro-F1 0.6757, 2 s
+NSV/rr_only/seed2: epoch tốt nhất 4/12, val macro-F1 0.6590, 2 s
+Cache test_bw_-20: 3 s
+Test 1/20 (bw, -20 dB): 5 s
+Cache test_bw_-17: 3 s
+Test 2/20 (bw, -17 dB): 11 s
+Cache test_bw_-15: 3 s
+Test 3/20 (bw, -15 dB): 16 s
+Cache test_bw_-13: 3 s
+Test 4/20 (bw, -13 dB): 21 s
+Cache test_bw_-10: 3 s
+Test 5/20 (bw, -10 dB): 26 s
+Cache test_ma_-20: 3 s
+Test 6/20 (ma, -20 dB): 32 s
+Cache test_ma_-17: 3 s
+Test 7/20 (ma, -17 dB): 37 s
+Cache test_ma_-15: 3 s
+Test 8/20 (ma, -15 dB): 42 s
+Cache test_ma_-13: 3 s
+Test 9/20 (ma, -13 dB): 48 s
+Cache test_ma_-10: 3 s
+Test 10/20 (ma, -10 dB): 53 s
+Cache test_em_-20: 3 s
+Test 11/20 (em, -20 dB): 59 s
+Cache test_em_-17: 3 s
+Test 12/20 (em, -17 dB): 64 s
+Cache test_em_-15: 3 s
+Test 13/20 (em, -15 dB): 69 s
+Cache test_em_-13: 3 s
+Test 14/20 (em, -13 dB): 75 s
+Cache test_em_-10: 3 s
+Test 15/20 (em, -10 dB): 80 s
+Cache test_mix_-20: 3 s
+Test 16/20 (mix, -20 dB): 86 s
+Cache test_mix_-17: 3 s
+Test 17/20 (mix, -17 dB): 93 s
+Cache test_mix_-15: 3 s
+Test 18/20 (mix, -15 dB): 99 s
+Cache test_mix_-13: 3 s
+Test 19/20 (mix, -13 dB): 106 s
+Cache test_mix_-10: 3 s
+Test 20/20 (mix, -10 dB): 112 s
+{"dựng dữ liệu, bảng nhịp": 3.5, "sinh nhịp train/val": 27.7, "huấn luyện (tổng train_time_s của mọi mô hình, kể cả mô hình nạp lại)": 140.5, "đánh giá 20 tổ hợp DS2": 112.6, "metric, bootstrap, hình": 17.8}
+-> /kaggle/working/ecg-thesis/results/ds1ds2_cnn_unet_heavy_filtered
