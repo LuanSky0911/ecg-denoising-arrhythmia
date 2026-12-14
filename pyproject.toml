@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = ["data: cần dữ liệu PhysioNet đã tải về data/raw (bỏ qua nếu chưa có)"]

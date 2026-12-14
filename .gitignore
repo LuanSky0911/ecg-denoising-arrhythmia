@@ -1,0 +1,12 @@
+/data/
+checkpoints/
+runs/
+mlruns/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+results/*_debug/
+results/**/*_debug/
+results/dataset4/per_segment.csv.gz
