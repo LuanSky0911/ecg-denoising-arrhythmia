@@ -1,0 +1,110 @@
+# MP-ECGNet trên Dataset I (tái hiện bài báo GVHD, RQ1). Mốc bài báo: RMSE 0.027.
+# Chạy:
+#   python -m src.denoising.train    --config configs/denoise_mpecgnet_dataset1.yaml [--debug | --benchmark 300]
+#   python -m src.denoising.evaluate --config configs/denoise_mpecgnet_dataset1.yaml [--debug]
+# Dữ liệu giống hệt configs/denoise_dataset1.yaml (cùng split, cùng seed val/test) -> so sánh trực tiếp
+# với baseline Giai đoạn 1 (nạp checkpoint qua eval.checkpoint_dirs).
+# Giả định: docs/paper_details.md (Q2, Q3, Q4, Q5).
+
+experiment: dataset1_mpecgnet
+data_config: configs/data.yaml
+splits_config: configs/splits.yaml
+
+dataset:
+  name: dataset1
+  kind: paper
+  records_key: paper_records
+  lead: MLII
+  seg_len: 1024
+  hop: 1024                           # không chồng lấp (9 510 đoạn; bài báo 8 254)
+  test_frac: 0.05
+  val_frac: 0.05
+  split_seed: 42
+  noise_types: [bw, ma, em]
+  noise_channel: 0
+  noise_part: all
+  snr_train: {values: [-1, 3, 7]}
+  snr_eval: [-1, 3, 7]
+  eval_seed: 2026
+  normalization: independent
+
+models:
+  mp_ecgnet:                          # MP-SENet (Lu et al. 2025), bản Transformer -> 2 263 300 tham số
+    stft:                             # Bảng II bài MP-ECGNet
+      n_fft: 256                      # -> 129 bin tần số
+      hop_length: 16                  # -> 65 khung cho 1024 mẫu
+      win_length: 64                  # Hann, zero-pad lên 256
+      window: hann
+      center: true
+      compress_factor: 0.3            # MP-SENet
+    channels: 64                      # MP-SENet; 60 -> ~1.99M tham số (gần "2.0M" của bài) nếu cần
+    num_tf_blocks: 4
+    n_heads: 4
+    dense_depth: 4
+    beta: 2.0                         # learnable sigmoid
+    dropout: 0.0
+
+train:
+  models: [mp_ecgnet]
+  seed: 0
+  device: auto
+  batch_size: 16                      # bài báo
+  micro_batch: 4                      # tích lũy 4 x 4 = 16: batch 16 không vừa GPU 4 GB (RTX 2050). Kaggle T4/P100 16 GB: đặt null
+  amp: null                           # null = fp32 (bám bài gốc) | bf16 (RTX 30xx/2050, ~2.2x nhanh hơn) | fp16 (T4)
+  lr: 1.0e-4                          # bài báo (Adam)
+  weight_decay: 0.0
+  max_epochs: 100                     # trần; early stopping thường dừng sớm hơn
+  patience: 15                        # early stopping theo val MSE miền thời gian
+  chunk_size: null                    # null = sinh nhiễu cả epoch một lần (đủ RAM với 8.6k đoạn)
+  max_steps_per_epoch: null
+  val_subsample: null                 # k -> dùng 1/k mẫu val cố định (tất định) để giảm thời gian val
+  grad_clip: null
+  eval_batch_size: 16                 # MP-ECGNet suy luận: bs 16 ~1.05 GB VRAM, bs 32 ~2 GB (RTX 2050)
+  loss: mse                           # chỉ cho baseline (nếu thêm vào train.models)
+  mp_loss:
+    weights:                          # code MP-SENet (bỏ metric 0.05); si_snr: GIẢ ĐỊNH
+      magnitude: 0.9
+      phase: 0.3
+      complex: 0.1
+      consistency: 0.1
+      time: 0.2
+      si_snr: 0.2
+    balancer:                         # EnCodec (Défossez et al. 2022); weights -> tỉ lệ đóng góp gradient
+      enabled: true
+      balance_grads: true
+      total_norm: 1.0
+      ema_decay: 0.999
+      per_batch_item: true
+
+classical:
+  methods: [bandpass, wavelet, bandpass_wavelet]
+  restore_dc: true
+  bandpass: {low: 0.5, high: 40.0, order: 4}
+  wavelet:
+    wavelet: sym8
+    level: null
+    sigma: finest
+    baseline: approx_zero
+    baseline_cutoff: 0.7
+    mode: symmetric
+
+eval:
+  protocols: [independent]            # mô hình chỉ huấn luyện ở chế độ independent (metric chính)
+  methods: [noisy, bandpass, wavelet, bandpass_wavelet, fcn_dae, unet1d, mp_ecgnet]
+  checkpoint_dirs:                    # baseline Giai đoạn 1 (chỉ đọc)
+    fcn_dae: checkpoints/dataset1_baselines
+    unet1d: checkpoints/dataset1_baselines
+  snr_bin_width: null
+  example_seg: 0
+
+paths:
+  checkpoints_dir: checkpoints/dataset1_mpecgnet
+  results_dir: results/dataset1_mpecgnet
+  log_dir: runs/dataset1_mpecgnet
+
+debug:
+  max_segments: 200
+  max_epochs: 2
+  device: cpu
+  suffix: _debug
+  train_overrides: {micro_batch: 2}   # CPU: giới hạn bộ nhớ activation

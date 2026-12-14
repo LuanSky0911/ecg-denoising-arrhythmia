@@ -1,0 +1,75 @@
+# Dataset II (tái hiện bài báo MP-ECGNet): giống Dataset I, chỉ khác SNR -10..-1 dB (bước 1 dB).
+# Chạy:
+#   python -m src.denoising.train    --config configs/denoise_dataset2.yaml [--debug] [--set train.models=[fcn_dae]]
+#   python -m src.denoising.evaluate --config configs/denoise_dataset2.yaml [--debug]
+# Giả định dữ liệu: docs/paper_details.md (Q2, Q3, Q5).
+
+experiment: dataset2_baselines
+data_config: configs/data.yaml        # đường dẫn dữ liệu thô, fs
+splits_config: configs/splits.yaml    # danh sách bản ghi
+
+dataset:
+  name: dataset2
+  records_key: paper_records          # khóa trong splits.yaml (15 bản ghi)
+  lead: MLII                          # chọn kênh theo tên
+  seg_len: 1024
+  hop: 1024                           # = seg_len -> không chồng lấp (9 510 đoạn; bài báo 8 254)
+  test_frac: 0.05                     # chia ngẫu nhiên theo đoạn, giống bài
+  val_frac: 0.05                      # tách từ phần train cho early stopping
+  split_seed: 42
+  noise_types: [bw, ma, em]
+  noise_channel: 0                    # kênh 0 NSTDB cho MLII
+  noise_part: all                     # Dataset I/II: toàn bộ bản ghi nhiễu (không tách theo thời gian)
+  snr_train: {values: [-10, -9, -8, -7, -6, -5, -4, -3, -2, -1]}
+  snr_eval: [-10, -9, -8, -7, -6, -5, -4, -3, -2, -1]
+  eval_seed: 2026
+  normalization: independent          # independent (metric chính) | noisy_ref (metric phụ, thang mV)
+
+models:
+  fcn_dae:                            # Chiang et al. 2019
+    channels: [40, 20, 20, 20, 40]
+    kernel: 16
+    latent_channels: 1
+  unet1d:                             # 5 tầng, ~1.86M tham số (tương đương MP-ECGNet 2.0M)
+    channels: [16, 32, 64, 128, 256]
+    kernel: 9
+
+train:
+  models: [fcn_dae, unet1d]
+  seed: 0
+  device: auto                        # auto | cpu | cuda
+  batch_size: 16
+  lr: 1.0e-3
+  weight_decay: 0.0
+  max_epochs: 120                     # giới hạn cho GPU 4GB / thời gian; early stopping thường dừng sớm hơn
+  patience: 15                        # early stopping theo val MSE
+  loss: mse
+  eval_batch_size: 512
+
+classical:
+  methods: [bandpass, wavelet, bandpass_wavelet]
+  restore_dc: true                    # thang mV: cộng lại trung bình của tín hiệu nhiễu (bộ lọc bỏ DC); không ảnh hưởng RMSE [0,1]
+  bandpass: {low: 0.5, high: 40.0, order: 4}
+  wavelet:
+    wavelet: sym8
+    level: null                       # null -> tự chọn theo baseline_cutoff (360 Hz -> 8 mức)
+    sigma: finest                     # sigma = MAD(D1)/0.6745 (Donoho 1995); "level" phá QRS (val RMSE 0.131 vs 0.093)
+    baseline: approx_zero             # bỏ hệ số xấp xỉ mức sâu nhất (< ~0.7 Hz) -> loại baseline wander
+    baseline_cutoff: 0.7
+    mode: symmetric
+
+eval:
+  protocols: [independent, noisy_ref] # independent: RMSE [0,1] (chính); noisy_ref: RMSE mV, SNR_imp, PRD
+  methods: [noisy, bandpass, wavelet, bandpass_wavelet, fcn_dae, unet1d]
+  example_seg: 0                      # đoạn test dùng cho hình minh họa
+
+paths:
+  checkpoints_dir: checkpoints/dataset2_baselines
+  results_dir: results/dataset2_baselines
+  log_dir: runs/dataset2_baselines
+
+debug:                                # --debug: chạy nhanh trên CPU với dữ liệu nhỏ
+  max_segments: 400
+  max_epochs: 2
+  device: cpu
+  suffix: _debug

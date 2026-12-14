@@ -1,0 +1,121 @@
+# MP-ECGNet Dataset I theo câu trả lời của GVHD (RQ1), CÓ balancer. Mốc bài báo: RMSE 0.027.
+# Kết quả cũ 0.0347 thuộc configs/denoise_mpecgnet_dataset1.yaml (thiết lập khác, không ghi đè).
+# Chạy:
+#   python -m src.denoising.train    --config configs/denoise_mpecgnet_ds1_advisor_bal.yaml [--debug | --benchmark 300 | --resume]
+#   python -m src.denoising.evaluate --config configs/denoise_mpecgnet_ds1_advisor_bal.yaml [--debug]
+# [ĐÃ XÁC NHẬN] / [GIẢ ĐỊNH]: docs/paper_details.md A2-A8, Q4.
+
+experiment: dataset1_advisor_bal
+data_config: configs/data.yaml
+splits_config: configs/splits.yaml
+
+dataset:
+  name: dataset1
+  kind: paper
+  records_key: paper_records
+  lead: MLII
+  seg_len: 1024
+  hop: 1024                           # [ĐÃ XÁC NHẬN A8] không chồng lấp, 9 510 đoạn
+  # [ĐÃ XÁC NHẬN A5] số mẫu 24000/2700/1400. [GIẢ ĐỊNH] cách đạt số đó: 9 510 đoạn x 3 SNR, mỗi tổ hợp một
+  # loại nhiễu + vị trí ngẫu nhiên = 28 530 mẫu cố định; xáo trộn theo MẪU, bỏ 430 mẫu dư.
+  # Cùng đoạn sạch có thể ở cả train và test (RÒ RỈ THEO ĐOẠN); train/evaluate in ra số đoạn trùng.
+  split_level: sample
+  sample_split: {train: 24000, val: 2700, test: 1400}
+  split_seed: 42                      # hoán vị mẫu
+  eval_seed: 2026                     # chọn loại nhiễu + vị trí nhiễu của 28 530 mẫu
+  noise_types: [bw, ma, em]
+  noise_channel: 0
+  noise_part: all
+  snr_train: {values: [-1, 3, 7]}     # không dùng để sinh nhiễu ở giao thức sample (nhiễu cố định)
+  snr_eval: [-1, 3, 7]
+  normalization: independent          # [ĐÃ XÁC NHẬN A7] như Q2
+
+models:
+  mp_ecgnet:                          # [ĐÃ XÁC NHẬN A2] Transformer 64 kênh -> 2 263 300 tham số
+    stft:                             # [ĐÃ XÁC NHẬN] 256 / 16 / Hann 64, mũ 0.3
+      n_fft: 256
+      hop_length: 16
+      win_length: 64
+      window: hann
+      center: true
+      compress_factor: 0.3
+    channels: 64
+    num_tf_blocks: 4
+    n_heads: 4
+    dense_depth: 4
+    beta: 2.0
+    dropout: 0.0
+    batch_first: false                # [ĐÃ XÁC NHẬN A6] "dùng code gốc": đầu ra phụ thuộc batch
+
+train:
+  models: [mp_ecgnet]
+  seed: 0
+  device: auto
+  batch_size: 16                      # [ĐÃ XÁC NHẬN A3]
+  micro_batch: null                   # batch_first=false cấm micro-batch (common.check_batch_config)
+  eval_batch_size: 16                 # BẮT BUỘC = batch_size; batch cuối thiếu được bù vòng (common.eval_batches)
+  eval_batch_order_seed: null         # giao thức sample: thứ tự val/test đã là hoán vị seed cố định, không đổi giữa các lần
+  drop_last: true                     # batch train luôn đủ 16 (24000 chia hết nên không bỏ mẫu nào)
+  amp: null                           # fp32
+  lr: 1.0e-4                          # [ĐÃ XÁC NHẬN A3] Adam
+  weight_decay: 0.0
+  lr_scheduler: {type: exponential, gamma: 0.99}  # [GIẢ ĐỊNH] thầy nói "có giảm", chưa nói lịch; 0.99/epoch như MP-SENet
+  max_epochs: 100                     # [GIẢ ĐỊNH] trần
+  monitor: complex                    # [ĐÃ XÁC NHẬN A5] "loss miền phức hoặc trung bình các loss"; [GIẢ ĐỊNH] chọn miền phức
+  patience: 8                         # [ĐÃ XÁC NHẬN A5]
+  save_best_rmse: true                # thêm *_best_rmse.pt để so sánh (eval.checkpoint_suffix=_best_rmse)
+  chunk_size: null
+  max_steps_per_epoch: null
+  val_subsample: null
+  grad_clip: null
+  loss: mse
+  mp_loss:
+    weights:
+      # [ĐÃ XÁC NHẬN A4] biên độ 1, pha 1, phức 2, SI-SNR 1.
+      # complex: 2 vì balancer triệt tiêu hệ số 2 trong định nghĩa loss; tỉ lệ gradient phức = 2/5.
+      magnitude: 1.0
+      phase: 1.0
+      complex: 2.0
+      si_snr: 1.0
+      consistency: 0.0                # [GIẢ ĐỊNH] thầy không liệt kê -> không tính
+      time: 0.0                       # [GIẢ ĐỊNH] thầy không liệt kê -> không tính
+    balancer:                         # [ĐÃ XÁC NHẬN A4] thử có và không có balancer; đây là bản CÓ
+      enabled: true
+      balance_grads: true
+      total_norm: 1.0
+      ema_decay: 0.999
+      per_batch_item: true
+
+classical:
+  methods: [bandpass, wavelet, bandpass_wavelet]
+  restore_dc: true
+  bandpass: {low: 0.5, high: 40.0, order: 4}
+  wavelet:
+    wavelet: sym8
+    level: null
+    sigma: finest
+    baseline: approx_zero
+    baseline_cutoff: 0.7
+    mode: symmetric
+
+eval:
+  protocols: [independent]
+  # Không có fcn_dae/unet1d: chúng huấn luyện theo split segment, đoạn test sample có thể nằm trong train của chúng.
+  methods: [noisy, bandpass, wavelet, bandpass_wavelet, mp_ecgnet]
+  checkpoint_suffix: null             # _best_rmse -> đánh giá checkpoint chọn theo val RMSE (đổi cả paths.results_dir)
+  snr_bin_width: null
+  example_seg: 0
+
+paths:
+  checkpoints_dir: checkpoints/dataset1_advisor_bal
+  results_dir: results/dataset1_advisor_bal
+  log_dir: runs/dataset1_advisor_bal
+
+debug:
+  max_segments: 40                    # 40 đoạn x 3 SNR = 120 mẫu
+  max_epochs: 2
+  device: cpu                         # ổn định hơn trên máy 4 GB; GPU: --set debug.device=cuda
+  suffix: _debug
+  dataset_overrides:
+    sample_split: {train: 80, val: 22, test: 18}  # val/test không chia hết cho 4: thử batch cuối thiếu
+  train_overrides: {batch_size: 4, eval_batch_size: 4}  # chỉ debug: batch 16 không vừa GPU 4 GB (đo thật)

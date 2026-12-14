@@ -1,0 +1,83 @@
+# Dataset III (tái hiện bài báo MP-ECGNet) — dữ liệu dùng chung cho mọi mô hình; mặc định
+# huấn luyện baseline FCN-DAE + U-Net 1D. MP-ECGNet: configs/denoise_mpecgnet_dataset3.yaml.
+# Chạy:
+#   python -m src.denoising.train    --config configs/denoise_dataset3.yaml [--debug]
+#   python -m src.denoising.evaluate --config configs/denoise_dataset3.yaml [--debug]
+# Giả định dữ liệu: docs/paper_details.md (Q1 bản ghi test, Q2, Q3, Q5).
+
+experiment: dataset3_baselines
+data_config: configs/data.yaml
+splits_config: configs/splits.yaml
+
+dataset:
+  name: dataset3
+  kind: dataset3                      # chia theo bản ghi, 2 kênh, nhiễu tách theo thời gian
+  test_records_key: dataset3_test     # GIẢ ĐỊNH 111, 213, 222, 233 (kênh: MLII + V1 cả 4 bản ghi)
+  primary_lead: MLII                  # kênh MLII -> NSTDB kênh 0; kênh còn lại -> NSTDB kênh 1
+  seg_len: 1024
+  hop: 1024                           # không chồng lấp: 48 x 2 x 634 = 60 864 đoạn (44 train: 55 792; 4 test: 5 072)
+  val_frac: 0.02                      # val theo đoạn từ 44 bản ghi train (~1 116 đoạn), chỉ cho early stopping
+  split_seed: 42
+  noise_types: [bw, ma, em]
+  noise_train_frac: 0.7               # 70 % đầu mỗi bản ghi nhiễu: train/val; 30 % cuối: test
+  snr_train: {uniform: [-10, 10]}
+  snr_eval: {uniform: [-10, 10]}      # mỗi đoạn test x mỗi loại nhiễu, SNR rút đều (seed cố định)
+  eval_repeats: 1
+  eval_seed: 2026
+  normalization: independent
+
+models:
+  fcn_dae:
+    channels: [40, 20, 20, 20, 40]
+    kernel: 16
+    latent_channels: 1
+  unet1d:
+    channels: [16, 32, 64, 128, 256]
+    kernel: 9
+
+train:
+  models: [fcn_dae, unet1d]
+  seed: 0
+  device: auto
+  batch_size: 16
+  micro_batch: null
+  amp: null
+  lr: 1.0e-3
+  weight_decay: 0.0
+  max_epochs: 60
+  patience: 10
+  chunk_size: 4096                    # sinh nhiễu theo khối để giới hạn RAM (55.8k đoạn/epoch)
+  max_steps_per_epoch: null
+  val_subsample: null                 # k -> dùng 1/k mẫu val cố định (tất định) để giảm thời gian val
+  grad_clip: null
+  loss: mse
+  eval_batch_size: 512
+
+classical:
+  methods: [bandpass, wavelet, bandpass_wavelet]
+  restore_dc: true
+  bandpass: {low: 0.5, high: 40.0, order: 4}
+  wavelet:
+    wavelet: sym8
+    level: null
+    sigma: finest
+    baseline: approx_zero
+    baseline_cutoff: 0.7
+    mode: symmetric
+
+eval:
+  protocols: [independent, noisy_ref]
+  methods: [noisy, bandpass, wavelet, bandpass_wavelet, fcn_dae, unet1d]
+  snr_bin_width: 5                    # SNR liên tục -> bin [-10,-5), [-5,0), [0,5), [5,10] (tâm -7.5 ... 7.5)
+  example_seg: 0
+
+paths:
+  checkpoints_dir: checkpoints/dataset3_baselines
+  results_dir: results/dataset3_baselines
+  log_dir: runs/dataset3_baselines
+
+debug:
+  max_segments: 300
+  max_epochs: 2
+  device: cpu
+  suffix: _debug

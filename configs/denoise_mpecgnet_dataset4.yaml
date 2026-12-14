@@ -1,0 +1,120 @@
+# MP-ECGNet trên Dataset IV (RQ2/RQ3): chỉ huấn luyện trên bệnh nhân DS1, test trên DS2.
+# Chạy:
+#   python -m src.denoising.train    --config configs/denoise_mpecgnet_dataset4.yaml [--debug | --benchmark 100 | --resume]
+#   python -m src.denoising.evaluate --config configs/denoise_mpecgnet_dataset4.yaml [--debug]
+# Seed khác: --set train.seed=1 (val/test giữ nguyên vì sinh từ dataset.eval_seed; checkpoint có seed trong tên).
+# Resume không phải khóa config: phiên sau chạy --resume (notebook: RESUME = True, RESUME_FROM = thư mục chứa *_last.pt).
+# [ĐÃ XÁC NHẬN] / [GIẢ ĐỊNH]: docs/paper_details.md A2-A7, B2, Q2, Q4, Q5.
+
+experiment: dataset4
+data_config: configs/data.yaml
+splits_config: configs/splits.yaml
+
+dataset:
+  name: dataset4
+  kind: dataset4
+  lead: MLII                          # chọn theo tên kênh (bản ghi 114 có MLII ở vị trí 2)
+  seg_len: 1024
+  hop: 1024                           # không chồng lấp: 634 đoạn/bản ghi
+  noise_types: [bw, ma, em, mix]      # mix: src.data.noise.mix_noises, trọng số Dirichlet(1,1,1)
+  noise_channel: 0                    # NSTDB kênh 0 cho MLII (Q5)
+  noise_train_frac: 0.7               # 70 % đầu cho train/val, 30 % cuối cho test
+  snr_train: {uniform: [-10, 10]}
+  snr_val: {uniform: [-10, 10]}       # [GIẢ ĐỊNH] val cùng phân bố với train, không dùng lưới SNR của test
+  val_repeats: 1                      # [GIẢ ĐỊNH] 2 536 đoạn x 4 loại nhiễu = 10 144 mẫu val
+  snr_eval: [-10, -5, -1, 0, 3, 5, 7, 10]  # chỉ dùng cho test
+  split_seed: 42                      # chỉ dùng khi --debug để lấy tập con
+  eval_seed: 2026                     # val dùng 20261, test dùng 20262
+  # KHÁC RQ1 (independent, A7), có chủ đích: suy luận trên tín hiệu nhiễu không biết min/max tín hiệu sạch, nên
+  # đầu ra của independent không về được thang mV. noisy_ref khôi phục được mV để cắt nhịp, tính SNR_imp, PRD, R-peak.
+  normalization: noisy_ref
+
+models:
+  mp_ecgnet:
+    stft:
+      n_fft: 256
+      hop_length: 16
+      win_length: 64
+      window: hann
+      center: true
+      compress_factor: 0.3
+    channels: 64                      # 2 263 300 tham số
+    num_tf_blocks: 4
+    n_heads: 4
+    dense_depth: 4
+    beta: 2.0
+    dropout: 0.0
+    # KHÁC cấu hình tái hiện RQ1 (_advisor_*, batch_first: false), có chủ đích, đã nêu với người dùng:
+    # RQ2/RQ3 cần đầu ra của một đoạn không phụ thuộc các mẫu khác trong batch.
+    # Vì vậy mô hình Dataset IV không dùng cùng cơ chế attention với số RQ1 của _advisor_*.
+    batch_first: true
+
+train:
+  models: [mp_ecgnet]
+  seed: 0
+  device: auto
+  batch_size: 16                      # [ĐÃ XÁC NHẬN A3]
+  micro_batch: null                   # GPU Kaggle: batch 16 trực tiếp
+  eval_batch_size: 32                 # batch_first=true nên RMSE không phụ thuộc giá trị này
+  eval_batch_order_seed: null
+  drop_last: true                     # như advisor_bal: 713 bước/epoch, mỗi epoch bỏ 4 đoạn khác nhau
+  amp: null                           # fp32
+  lr: 1.0e-4                          # [ĐÃ XÁC NHẬN A3] Adam
+  weight_decay: 0.0
+  lr_scheduler: {type: exponential, gamma: 0.99}  # [GIẢ ĐỊNH] lịch giảm, như advisor_bal
+  max_epochs: 100                     # [GIẢ ĐỊNH] trần
+  monitor: complex                    # như advisor_bal; chỉ tính trên val (DS1_val), không dùng DS2
+  patience: 8                         # như advisor_bal ([ĐÃ XÁC NHẬN A5] cho RQ1)
+  save_best_rmse: true                # thêm *_best_rmse.pt theo val RMSE, cũng chỉ dựa trên val
+  time_limit_hours: 11.0              # phiên Kaggle 12 h: chừa ~1 h cho cài đặt, tải dữ liệu, nén checkpoint.
+                                      # KHÔNG đủ chỗ cho evaluate: test đầy đủ chạy ở phiên riêng.
+  chunk_size: null                    # 11 412 đoạn: sinh nhiễu cả epoch một lần
+  max_steps_per_epoch: null
+  val_subsample: null
+  grad_clip: null
+  loss: mse
+  mp_loss:
+    weights:                          # như advisor_bal, [ĐÃ XÁC NHẬN A4] 1/1/2/1; complex: 2 vì có balancer
+      magnitude: 1.0
+      phase: 1.0
+      complex: 2.0
+      si_snr: 1.0
+      consistency: 0.0                # [GIẢ ĐỊNH]
+      time: 0.0                       # [GIẢ ĐỊNH]
+    balancer:
+      enabled: true
+      balance_grads: true
+      total_norm: 1.0
+      ema_decay: 0.999
+      per_batch_item: true
+
+classical:
+  methods: [bandpass, wavelet, bandpass_wavelet]
+  restore_dc: true
+  bandpass: {low: 0.5, high: 40.0, order: 4}
+  wavelet:
+    wavelet: sym8
+    level: null
+    sigma: finest
+    baseline: approx_zero
+    baseline_cutoff: 0.7
+    mode: symmetric
+
+eval:
+  protocols: [noisy_ref]              # checkpoint noisy_ref: có RMSE mV, SNR_imp, PRD
+  methods: [noisy, bandpass, wavelet, bandpass_wavelet, mp_ecgnet]  # thêm unet1d khi có checkpoint huấn luyện trên DS1
+  checkpoint_suffix: null             # _best_rmse -> checkpoint chọn theo val RMSE (đổi cả paths.results_dir)
+  snr_bin_width: null
+  example_seg: 0
+
+paths:
+  checkpoints_dir: checkpoints/dataset4
+  results_dir: results/dataset4
+  log_dir: runs/dataset4
+
+debug:
+  max_segments: 16                    # mỗi phần train/val/test
+  max_epochs: 2
+  device: cpu
+  suffix: _debug
+  train_overrides: {batch_size: 4, micro_batch: 2, eval_batch_size: 4}  # chỉ debug trên máy ít RAM

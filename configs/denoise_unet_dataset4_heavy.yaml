@@ -1,0 +1,83 @@
+# U-Net 1D trên Dataset IV, nhiễu cực nặng (yêu cầu GVHD): huấn luyện VÀ test đều trong [-20, -10] dB.
+# Dữ liệu giữ y hệt configs/denoise_mpecgnet_dataset4.yaml (DS1 train / DS1_val / DS2 test, inter-patient,
+# NSTDB kênh 0 tách theo thời gian 70/30, eval_seed 2026); chỉ khác dải SNR, mô hình và thư mục đầu ra.
+# Chạy:
+#   python -m src.denoising.train    --config configs/denoise_unet_dataset4_heavy.yaml [--debug | --benchmark 300 | --resume]
+#   python -m src.denoising.evaluate --config configs/denoise_unet_dataset4_heavy.yaml [--debug]
+# Checkpoint: checkpoints/dataset4_unet_heavy/unet1d_noisy_ref_seed0.pt (+ _last.pt để --resume).
+# Seed khác: --set train.seed=1 (val/test giữ nguyên vì sinh từ dataset.eval_seed).
+# [GIẢ ĐỊNH] val cùng phân bố SNR với train; SNR test là lưới rời rạc trong cùng dải.
+
+experiment: dataset4_unet_heavy
+data_config: configs/data.yaml
+splits_config: configs/splits.yaml
+
+dataset:
+  name: dataset4_heavy
+  kind: dataset4
+  lead: MLII                          # chọn theo tên kênh
+  seg_len: 1024
+  hop: 1024                           # không chồng lấp, như Dataset IV
+  noise_types: [bw, ma, em, mix]      # mix: Dirichlet(1,1,1), chuẩn hóa SNR sau khi trộn
+  noise_channel: 0
+  noise_train_frac: 0.7               # 70 % đầu cho train/val, 30 % cuối cho test
+  snr_train: {uniform: [-20, -10]}    # KHÁC Dataset IV ([-10, 10]): theo yêu cầu GVHD
+  snr_val: {uniform: [-20, -10]}      # [GIẢ ĐỊNH] cùng phân bố với train
+  val_repeats: 1                      # 2 536 đoạn x 4 loại nhiễu = 10 144 mẫu val
+  snr_eval: [-20, -17, -15, -13, -10] # chỉ dùng cho test: 13 948 x 4 x 5 = 278 960 mẫu
+  split_seed: 42                      # chỉ dùng khi --debug
+  eval_seed: 2026                     # như Dataset IV (val 20261, test 20262)
+  # Bắt buộc noisy_ref: đầu ra khôi phục được thang mV (invert_minmax theo min/max tín hiệu nhiễu)
+  # để bước phân loại cắt nhịp, giống checkpoint MP-ECGNet Dataset IV.
+  normalization: noisy_ref
+
+models:
+  unet1d:                             # giống hệt Dataset I/II: 5 tầng, 1 855 249 tham số
+    channels: [16, 32, 64, 128, 256]
+    kernel: 9
+
+train:
+  models: [unet1d]
+  seed: 0
+  device: auto
+  batch_size: 16                      # như U-Net Dataset I/II
+  lr: 1.0e-3                          # như U-Net Dataset I/II (denoise_dataset2.yaml), Adam, lr cố định
+  weight_decay: 0.0
+  max_epochs: 300                     # Dataset II chạm trần 120 (best 106) và noisy_ref Dataset I chạm trần 120:
+                                      # nâng trần, để early stopping quyết định
+  patience: 15                        # như U-Net Dataset I/II, theo val MSE (thang noisy_ref) trên DS1_val
+  loss: mse
+  eval_batch_size: 512                # BatchNorm ở chế độ eval: đầu ra không phụ thuộc batch
+  chunk_size: null                    # 11 412 đoạn/epoch, sinh nhiễu một lần (~190 MB float64)
+  time_limit_hours: 11.0              # phiên Kaggle 12 h; nếu dừng thì --resume ở phiên sau
+
+classical:
+  methods: [bandpass, wavelet, bandpass_wavelet]
+  restore_dc: true
+  bandpass: {low: 0.5, high: 40.0, order: 4}
+  wavelet:
+    wavelet: sym8
+    level: null
+    sigma: finest
+    baseline: approx_zero
+    baseline_cutoff: 0.7
+    mode: symmetric
+
+eval:
+  protocols: [noisy_ref]              # RMSE thang noisy_ref, RMSE mV, SNR_imp, PRD, Pearson r
+  methods: [noisy, bandpass, wavelet, bandpass_wavelet, unet1d]
+  checkpoint_suffix: null
+  snr_bin_width: null
+  example_seg: 0
+
+paths:
+  checkpoints_dir: checkpoints/dataset4_unet_heavy
+  results_dir: results/dataset4_unet_heavy
+  log_dir: runs/dataset4_unet_heavy
+
+debug:
+  max_segments: 16                    # mỗi phần train/val/test
+  max_epochs: 2
+  device: cpu
+  suffix: _debug
+  train_overrides: {batch_size: 4, eval_batch_size: 4}
