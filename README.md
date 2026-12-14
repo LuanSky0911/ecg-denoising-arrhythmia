@@ -81,7 +81,7 @@ RMSE trên Dataset I, thang [0,1], càng thấp càng tốt:
 <div align="center">
 <img src="assets/denoise_example.png" alt="Tín hiệu sạch, tín hiệu nhiễu, bandpass + wavelet và MP-ECGNet" width="850">
 <br>
-<sub>Nhiễu chuyển động điện cực ở −5 dB. MP-ECGNet giữ phức bộ QRS tốt hơn bộ lọc cổ điển; đường nền và biên độ còn lệch so với tín hiệu sạch.</sub>
+<sub>Ví dụ trên bản ghi 233 của DS2 (mô hình huấn luyện trên DS1, không phải mô hình Dataset I ở bảng trên), nhiễu chuyển động điện cực ở −5 dB. MP-ECGNet giữ phức bộ QRS tốt hơn bộ lọc cổ điển; đường nền và biên độ còn lệch so với tín hiệu sạch.</sub>
 </div>
 
 ### Tinh chỉnh theo nhiệm vụ (RQ3)
